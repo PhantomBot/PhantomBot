@@ -84,12 +84,14 @@
 
     /**
      * Overrides jQuery $.ajax to call {@link updateCookie} before submitting
+     *
+     * The request is returned, as callers wait on it, and so do $.get, $.post and $.getJSON, which pass it on
      */
     if ($ !== undefined && $ !== null && $.ajax !== undefined && $.ajax !== null) {
         let ajax = $.ajax;
-        $.ajax = function(url, options) {
+        $.ajax = function() {
             window.updateCookie();
-            ajax(url, options);
+            return ajax.apply(this, arguments);
         };
     }
 })();
