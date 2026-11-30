@@ -60,6 +60,7 @@ public class HTTPAuthenticatedHandler implements HttpRequestHandler {
 
     @Override
     public HttpRequestHandler register() {
+        HttpServerPageHandler.registerHttpHandler("/authcheck", this);
         HttpServerPageHandler.registerHttpHandler("/dbquery", this);
         HttpServerPageHandler.registerHttpHandler("/games", this);
         HttpServerPageHandler.registerHttpHandler("/get-lang", this);
@@ -77,6 +78,12 @@ public class HTTPAuthenticatedHandler implements HttpRequestHandler {
     @Override
     public void handleRequest(ChannelHandlerContext ctx, FullHttpRequest req) {
         QueryStringDecoder qsd = new QueryStringDecoder(req.uri());
+
+        // Must be before the PUT check, which would otherwise send a chat message or command
+        if (qsd.path().startsWith("/authcheck")) {
+            handleAuthCheck(ctx, req, qsd);
+            return;
+        }
 
         if (req.method().equals(HttpMethod.PUT)) {
             if (req.headers().contains("lang-path")) {
@@ -131,6 +138,26 @@ public class HTTPAuthenticatedHandler implements HttpRequestHandler {
             com.gmt2001.Console.debug.printStackTrace(ex);
             HttpServerPageHandler.sendHttpResponse(ctx, req, HttpServerPageHandler.prepareHttpResponse(HttpResponseStatus.INTERNAL_SERVER_ERROR));
         }
+    }
+
+    /**
+     * Confirms to an API client that the bot is reachable and that its credentials are valid, without any side effects
+     *
+     * Requests with invalid credentials have already been rejected with {@code 401 Unauthorized} by the {@link HttpAuthenticationHandler}
+     *
+     * @param ctx The {@link ChannelHandlerContext} of the session
+     * @param req The {@link FullHttpRequest} containing the request
+     * @param qsd The {@link QueryStringDecoder} for the request URI
+     */
+    private void handleAuthCheck(ChannelHandlerContext ctx, FullHttpRequest req, QueryStringDecoder qsd) {
+        if (!req.method().equals(HttpMethod.GET) && !req.method().equals(HttpMethod.HEAD)) {
+            com.gmt2001.Console.debug.println("405 " + req.method().asciiName() + ": " + qsd.path());
+            HttpServerPageHandler.sendHttpResponse(ctx, req, HttpServerPageHandler.prepareHttpResponse(HttpResponseStatus.METHOD_NOT_ALLOWED));
+            return;
+        }
+
+        com.gmt2001.Console.debug.println("200 " + req.method().asciiName() + ": " + qsd.path());
+        HttpServerPageHandler.sendHttpResponse(ctx, req, HttpServerPageHandler.prepareHttpResponse(HttpResponseStatus.OK, "PBok"));
     }
 
     private void handleDbQuery(ChannelHandlerContext ctx, FullHttpRequest req, QueryStringDecoder qsd) {
