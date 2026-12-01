@@ -126,14 +126,15 @@
     function addToQueue(sender) {
         let message = $.optIniDbString('greeting', sender),
             lastUserGreeting = $.getIniDbNumber('greetingCoolDown', sender, 0),
-            now = $.systemTime();
+            now = $.systemTime(),
+            allowedLabels = ALLOWED_GREETING_LABELS;
+
+        if (allowAlertTags) {
+            allowedLabels = allowedLabels.concat(['alerts']);
+        }
 
         if (lastUserGreeting + greetingCooldown < now) {
             if (message.isPresent()) {
-                let allowedLabels = ALLOWED_GREETING_LABELS;
-                if (allowAlertTags) {
-                    allowedLabels = allowedLabels.concat(['alerts']);
-                }
                 message = $.transformers.tags(null, message.get(), ['twitch', ['noevent']], {
                     localTransformers: localTransformers,
                     globalTransformerAnyLabels: allowedLabels,
