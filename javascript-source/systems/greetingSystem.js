@@ -27,7 +27,8 @@
             /* 6 Hours */
             greetingQueue = new Packages.java.util.concurrent.ConcurrentLinkedQueue,
             onJoin = $.getSetIniDbBoolean('greetingSettings', 'onJoin', true),
-            userSelfService = $.getSetIniDbBoolean('greetingSettings', 'userSelfService', false);
+            userSelfService = $.getSetIniDbBoolean('greetingSettings', 'userSelfService', false),
+            allowAlertTags = $.getSetIniDbBoolean('greetingSettings', 'allowAlertTags', false);
 
     function resetGreetingCooldowns() {
         let table = Packages.com.gmt2001.datastore.SectionVariableValueTable.instance("phantombot_greetingCoolDown");
@@ -125,13 +126,18 @@
     function addToQueue(sender) {
         let message = $.optIniDbString('greeting', sender),
             lastUserGreeting = $.getIniDbNumber('greetingCoolDown', sender, 0),
-            now = $.systemTime();
+            now = $.systemTime(),
+            allowedLabels = ALLOWED_GREETING_LABELS;
+
+        if (allowAlertTags) {
+            allowedLabels = allowedLabels.concat(['alerts']);
+        }
 
         if (lastUserGreeting + greetingCooldown < now) {
             if (message.isPresent()) {
                 message = $.transformers.tags(null, message.get(), ['twitch', ['noevent']], {
                     localTransformers: localTransformers,
-                    globalTransformerAnyLabels: ALLOWED_GREETING_LABELS,
+                    globalTransformerAnyLabels: allowedLabels,
                     customArgs: {'sender': sender}
                 });
 
@@ -358,6 +364,20 @@
                 }
                 return;
             }
+
+            /**
+             * @commandpath greeting togglealerttags - Toggles if alert tags are allowed in greeting messages
+             */
+            if ($.equalsIgnoreCase(action, 'togglealerttags')) {
+                allowAlertTags = !allowAlertTags;
+                $.inidb.SetBoolean('greetingSettings', '', 'allowAlertTags', allowAlertTags);
+                if (allowAlertTags) {
+                    $.say($.whisperPrefix(sender) + $.lang.get('greetingsystem.set.allowAlertTags.on'));
+                } else {
+                    $.say($.whisperPrefix(sender) + $.lang.get('greetingsystem.set.allowAlertTags.off'));
+                }
+                return;
+            }
         }
     });
 
@@ -377,6 +397,7 @@
         $.registerChatSubcommand('greeting', 'disable', $.PERMISSION.Regular);
         $.registerChatSubcommand('greeting', 'toggleuserselfservice', $.PERMISSION.Admin);
         $.registerChatSubcommand('greeting', 'toggleonjoin', $.PERMISSION.Admin);
+        $.registerChatSubcommand('greeting', 'togglealerttags', $.PERMISSION.Admin);
 
         doUserGreetings();
     });
