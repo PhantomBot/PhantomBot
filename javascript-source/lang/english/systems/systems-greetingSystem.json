@@ -15,5 +15,7 @@
     "greetingsystem.set.userselfservice.off": "Users are prevented to set their own greeting messages now!",
     "greetingsystem.set.userselfservice.on": "Users are allowed to set their own greeting messages!",
     "greetingsystem.set.onJoin.off": "Users will be greeted after their first message!",
-    "greetingsystem.set.onJoin.on": "Users will be greeted upon joining the chat!"
+    "greetingsystem.set.onJoin.on": "Users will be greeted upon joining the chat!",
+    "greetingsystem.set.allowAlertTags.off": "Alert tags are disabled in greetings now!",
+    "greetingsystem.set.allowAlertTags.on": "Alert tags are enabled in greetings now!"
 }
