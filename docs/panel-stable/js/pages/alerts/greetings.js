@@ -191,8 +191,8 @@ $(function () {
     // User Greeting settings button.
     $('#greeting-settings-button').on('click', function () {
         socket.getDBValues('alerts_get_greeting_settings', {
-            tables: ['greetingSettings', 'greetingSettings', 'greetingSettings', 'greetingSettings', 'greetingSettings'],
-            keys: ['autoGreetEnabled', 'cooldown', 'defaultJoin', 'onJoin', 'userSelfService']
+            tables: ['greetingSettings', 'greetingSettings', 'greetingSettings', 'greetingSettings', 'greetingSettings', 'greetingSettings'],
+            keys: ['autoGreetEnabled', 'cooldown', 'defaultJoin', 'onJoin', 'userSelfService', 'allowAlertTags']
         }, true, function (e) {
             helpers.getModal('greeting-alert', 'Greeting Alert Settings', 'Save', $('<form/>', {
                 'role': 'form'
@@ -206,6 +206,9 @@ $(function () {
                     // Add the toggle for user Self-Service.
                     .append(helpers.getDropdownGroup('user-self-service', 'User Self-Service ', (helpers.isTrue(e.userSelfService) ? 'Yes' : 'No'), ['Yes', 'No'],
                             'If users should be allowed to set their own messages'))
+                    // Add the toggle for allowing alert tags in greetings.
+                    .append(helpers.getDropdownGroup('allow-alert-tags', 'Allow Alert Tags ', (helpers.isTrue(e.allowAlertTags) ? 'Yes' : 'No'), ['Yes', 'No'],
+                            'If alert tags (playsound, alert, alerttext) should be allowed in greetings'))
                     // Add the input for the greeting reward.
                     .append(helpers.getInputGroup('greeting-cooldown', 'number', 'Greeting Cooldown (Hours)', '', (parseInt(e.cooldown) / 36e5),
                             'How long the cooldown between greeting messages per user will be in hours'))
@@ -217,6 +220,7 @@ $(function () {
                                 greetingCooldown = $('#greeting-cooldown'),
                                 defaultMessage = $('#greeting-default-message'),
                                 userSelfService = $('#user-self-service').find(':selected').text() === 'Yes',
+                                allowAlertTags = $('#allow-alert-tags').find(':selected').text() === 'Yes',
                                 onJoin = $('#on-Join').find(':selected').text() === 'On joining';
 
                         // Make sure the user has someone in each box.
@@ -226,9 +230,9 @@ $(function () {
                                 break;
                             default:
                                 socket.updateDBValues('alerts_update_greeting_settings', {
-                                    tables: ['greetingSettings', 'greetingSettings', 'greetingSettings', 'greetingSettings', 'greetingSettings'],
-                                    keys: ['autoGreetEnabled', 'cooldown', 'defaultJoin', 'onJoin', 'userSelfService'],
-                                    values: [greetingToggle, (parseInt(greetingCooldown.val()) * 36e5), defaultMessage.val().replace(/"/g, '\'\''), onJoin, userSelfService]
+                                    tables: ['greetingSettings', 'greetingSettings', 'greetingSettings', 'greetingSettings', 'greetingSettings', 'greetingSettings'],
+                                    keys: ['autoGreetEnabled', 'cooldown', 'defaultJoin', 'onJoin', 'userSelfService', 'allowAlertTags'],
+                                    values: [greetingToggle, (parseInt(greetingCooldown.val()) * 36e5), defaultMessage.val().replace(/"/g, '\'\''), onJoin, userSelfService, allowAlertTags]
                                 }, function () {
                                     socket.sendCommand('alerts_update_greeting_settings_cmd', 'greetingspanelupdate', function () {
                                         // Close the modal.

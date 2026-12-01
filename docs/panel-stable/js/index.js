@@ -820,6 +820,7 @@ $(function () {
                         window.panelSettings.channelName = message.channelName;
                         window.panelSettings.botName = message.botName;
                         window.panelSettings.displayName = message.displayName;
+                        document.title = window.panelSettings.displayName + "'s Dashboard - PhantomBot";
                         helpers.loadCurrentUserInfo();
                         $.loadPage('dashboard', 'dashboard.html');
                         if (typeof window.initCustomPanelNav === 'function') {
