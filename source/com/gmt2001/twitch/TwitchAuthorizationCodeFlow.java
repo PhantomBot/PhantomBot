@@ -231,9 +231,16 @@ public final class TwitchAuthorizationCodeFlow {
                 }
                 data = "false".getBytes();
             } else {
+                String secret = qsd.parameters().get("clientsecret").get(0);
+                if (secret.contains(".")) {
+                    secret = secret.substring(secret.indexOf(".") + 1);
+                }
+                if (secret.contains("New")) {
+                    secret = secret.substring(0, secret.indexOf("New"));
+                }
                 Transaction newTransaction = CaselessProperties.instance().startTransaction(Transaction.PRIORITY_HIGH);
                 newTransaction.setProperty("clientid", qsd.parameters().get("clientid").get(0).trim());
-                newTransaction.setProperty("clientsecret", qsd.parameters().get("clientsecret").get(0).trim());
+                newTransaction.setProperty("clientsecret", secret.trim());
                 newTransaction.commit();
                 data = qsd.parameters().get("clientid").get(0).getBytes();
                 PhantomBot.instance().getAuthFlow().startup(CaselessProperties.instance().getProperty("clientid"), CaselessProperties.instance().getProperty("clientsecret"));

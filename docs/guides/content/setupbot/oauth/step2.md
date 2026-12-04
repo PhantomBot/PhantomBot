@@ -20,7 +20,7 @@ The next step is to generate and save our Client ID and Secret
   
   ![Client ID and Secret Entry](./images/oauth/oauth_clientid_secret.png)
   - Copy the Client ID into the textbox for step 3
-  - Copy the Secret into the textbox for step 4-3
+  - Copy the Secret into the textbox for step 4-3 (Double-clicking the text usually highlights it properly)
   - Ensure you do not accidentally introduce any extra characters, such as spaces
 - Click the **Save Client ID and Secret** button on the PhantomBot OAuth page
   - If you scroll to the top, a green success message should appear
