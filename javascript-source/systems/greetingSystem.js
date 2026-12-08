@@ -28,7 +28,8 @@
             greetingQueue = new Packages.java.util.concurrent.ConcurrentLinkedQueue,
             onJoin = $.getSetIniDbBoolean('greetingSettings', 'onJoin', true),
             userSelfService = $.getSetIniDbBoolean('greetingSettings', 'userSelfService', false),
-            allowAlertTags = $.getSetIniDbBoolean('greetingSettings', 'allowAlertTags', false);
+            allowAlertTags = $.getSetIniDbBoolean('greetingSettings', 'allowAlertTags', false),
+            allowFileTags = $.getSetIniDbBoolean('greetingSettings', 'allowFileTags', false);
 
     function resetGreetingCooldowns() {
         let table = Packages.com.gmt2001.datastore.SectionVariableValueTable.instance("phantombot_greetingCoolDown");
@@ -131,6 +132,10 @@
 
         if (allowAlertTags) {
             allowedLabels = allowedLabels.concat(['alerts']);
+        }
+
+        if (allowFileTags) {
+            allowedLabels = allowedLabels.concat(['file']);
         }
 
         if (lastUserGreeting + greetingCooldown < now) {
@@ -378,6 +383,20 @@
                 }
                 return;
             }
+
+            /**
+             * @commandpath greeting togglefiletags - Toggles if file tags are allowed in greeting messages
+             */
+            if ($.equalsIgnoreCase(action, 'togglefiletags')) {
+                allowFileTags = !allowFileTags;
+                $.inidb.SetBoolean('greetingSettings', '', 'allowFileTags', allowFileTags);
+                if (allowFileTags) {
+                    $.say($.whisperPrefix(sender) + $.lang.get('greetingsystem.set.allowFileTags.on'));
+                } else {
+                    $.say($.whisperPrefix(sender) + $.lang.get('greetingsystem.set.allowFileTags.off'));
+                }
+                return;
+            }
         }
     });
 
@@ -398,6 +417,7 @@
         $.registerChatSubcommand('greeting', 'toggleuserselfservice', $.PERMISSION.Admin);
         $.registerChatSubcommand('greeting', 'toggleonjoin', $.PERMISSION.Admin);
         $.registerChatSubcommand('greeting', 'togglealerttags', $.PERMISSION.Admin);
+        $.registerChatSubcommand('greeting', 'togglefiletags', $.PERMISSION.Admin);
 
         doUserGreetings();
     });
