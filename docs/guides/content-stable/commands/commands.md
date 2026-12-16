@@ -108,6 +108,7 @@ Parameters enclosed in parenthesis `( )` are optional when using the command
 | ./core/commandRegister.js | !enablecom [command] | - Enable a command thats been disabled from being used in chat |
 | ./core/coreCommands.js | !shoutout [streamer] | - Give a shout out to a streamer. |
 | ./core/coreCommands.js | !shoutoutapitoggle | - Toggles if the /shoutout API is also sent along with the normal !shoutout response |
+| ./core/coreCommands.js | !shoutoutapiqueuetoggle | - Toggles if the $.shoutoutApi() function should use the queue to avoid rate limiting when sending shoutouts |
 | ./core/coreCommands.js | !synconline (silent) | - Synchronizes the stream status (online/offline); Specifying the silent parameter suppresses success and failure messages |
 | ./core/coreCommands.js | !setcommandrestriction [none/online/offline] [command] (subcommand) | - Set online/offline only restriction for the specific; subcommand is an optional parameter |
 | ./core/initCommands.js | !pbcore usebotname | - Toggles using the bot name for initCommands commands. |
@@ -323,6 +324,7 @@ Parameters enclosed in parenthesis `( )` are optional when using the command
 | ./systems/greetingSystem.js | !greeting toggleblockselfservice | - Toggles between users being allowed or prevented to set their own greeting message |
 | ./systems/greetingSystem.js | !greeting toggleonjoin | - Toggles if greetings are sent when a users joins the chat or when a user first sends a message |
 | ./systems/greetingSystem.js | !greeting togglealerttags | - Toggles if alert tags are allowed in greeting messages |
+| ./systems/greetingSystem.js | !greeting togglefiletags | - Toggles if file tags are allowed in greeting messages |
 | ./systems/noticeSystem.js | !notice | - Base command for managing notices |
 | ./systems/noticeSystem.js | !notice list | - Lists the beginning of all notices in the currently selected group |
 | ./systems/noticeSystem.js | !notice get [id] | - Gets the notice related to the ID in the currently selected group |

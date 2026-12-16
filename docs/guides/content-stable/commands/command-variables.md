@@ -976,6 +976,30 @@ No&nbsp;&nbsp; | Yes&nbsp;&nbsp; | Sometimes
 
 &nbsp;
 
+#### shoutoutapi
+
+Defined in script: _./javascript-source/core/transformers/channelstream.js_
+
+**Formulas:**
+
+- `(shoutoutapi channel:str)` - sends a shoutout to the specified channel using the /shoutout command
+
+**Labels:** twitch discord noevent channel stream
+
+
+**Example:**
+```text
+Caster: !addcom !shoutoutapi (shoutoutapi (1))
+User: !shoutoutapi streamer
+Bot: /shoutout streamer
+```
+
+Raw?[^raw]&nbsp;&nbsp; | Cached?[^cached]&nbsp;&nbsp; | Cancels?[^cancels]
+-------|-----------|----------
+No&nbsp;&nbsp; | Yes&nbsp;&nbsp; | No
+
+&nbsp;
+
 #### status
 
 Defined in script: _./javascript-source/core/transformers/channelstream.js_
