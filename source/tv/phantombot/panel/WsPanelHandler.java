@@ -191,6 +191,14 @@ public class WsPanelHandler implements WsFrameHandler {
             return;
         }
 
+        if (user != null) {
+            // A PanelUser runs commands as themselves, never as the bot:
+            // ignore the client-supplied username so a delegated panel
+            // account cannot execute commands with the bot/caster
+            // identity (which resolves to the Caster permission group).
+            username = user.getUsername();
+        }
+
         com.gmt2001.Console.out.println("Panel command from " + user.getUsername() + " (" + username + "): " + command);
 
         if (!jso.has("command_sync")) {
@@ -367,7 +375,12 @@ public class WsPanelHandler implements WsFrameHandler {
         }
 
         PanelUser user = ctx.channel().attr(WsSharedRWTokenAuthenticationHandler.ATTR_AUTH_USER).get();
-        if (user != null && !uniqueID.equalsIgnoreCase("restart-bot-check") && !PanelUserHandler.checkPanelUserScriptAccess(user, script, args, (jso.has("section") ? jso.getString("section") : ""))) {
+        // The restart-bot-check exemption exists so the panel can probe
+        // RestartRunner's read-only can-restart branch. It must name that
+        // script as well as the event id: keyed on the id alone, any
+        // PanelUser could invoke any script's panel handler by claiming
+        // the exempt id. RestartRunner itself re-checks both values.
+        if (user != null && !(uniqueID.equalsIgnoreCase("restart-bot-check") && script.equalsIgnoreCase("RestartRunner")) && !PanelUserHandler.checkPanelUserScriptAccess(user, script, args, (jso.has("section") ? jso.getString("section") : ""))) {
             this.panelNotification(ctx, "permission", PanelUserHandler.PanelMessage.InsufficientPermissions.getMessage(), "Permissions error");
             return;
         }
