@@ -29,6 +29,8 @@ import tv.phantombot.PhantomBot;
 import tv.phantombot.panel.PanelUser.PanelUser;
 import tv.phantombot.panel.PanelUser.PanelUserHandler;
 
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.Objects;
 
 import org.json.JSONException;
@@ -294,6 +296,18 @@ public class WsSharedRWTokenAuthenticationHandler implements WsAuthenticationHan
             return false;
         }
 
+        // Browser WebSocket handshakes always carry Origin, and browsers
+        // cannot forge it. The cookie/basic fallback below authenticates
+        // from the panellogin cookie, which SameSite=Lax still sends on
+        // same-site requests - a page on a compromised subdomain could
+        // otherwise open a panel socket riding the operator's cookie.
+        // Require a present Origin to name this host. Non-browser
+        // clients send no Origin and are unaffected.
+        if (!originMatchesHost(headers)) {
+            com.gmt2001.Console.debug.println("WebSocket handshake rejected: Origin does not match Host");
+            return false;
+        }
+
         if (this.allowPaneluser && PhantomBot.instance().getHTTPPanelAndYTHandler().getAuthHandler().isAuthorized(ctx, headers)) {
             PanelUser user = PanelUserHandler.checkLoginAndGetUserB64(HttpBasicAuthenticationHandler.getAuthorizationString(headers), null);
             com.gmt2001.Console.debug.println("user=" + (user == null ? "null" : user.getUsername() + (user.isConfigUser() ? " (config)" : "")));
@@ -306,6 +320,45 @@ public class WsSharedRWTokenAuthenticationHandler implements WsAuthenticationHan
         }
 
         return false;
+    }
+
+    private static boolean originMatchesHost(HttpHeaders headers) {
+        String origin = headers.get(HttpHeaderNames.ORIGIN);
+
+        if (origin == null || origin.isBlank() || origin.equals("null")) {
+            return true;
+        }
+
+        String host = headers.get(HttpHeaderNames.HOST);
+
+        if (host == null || host.isBlank()) {
+            return false;
+        }
+
+        try {
+            URI uri = new URI(origin);
+            String originAuthority = uri.getAuthority();
+
+            if (originAuthority == null) {
+                return false;
+            }
+
+            return normalizeAuthority(originAuthority, uri.getScheme())
+                    .equalsIgnoreCase(normalizeAuthority(host, uri.getScheme()));
+        } catch (URISyntaxException ex) {
+            return false;
+        }
+    }
+
+    private static String normalizeAuthority(String authority, String scheme) {
+        String normalized = authority.trim().toLowerCase(java.util.Locale.ROOT);
+
+        if (("https".equalsIgnoreCase(scheme) && normalized.endsWith(":443"))
+                || ("http".equalsIgnoreCase(scheme) && normalized.endsWith(":80"))) {
+            normalized = normalized.substring(0, normalized.lastIndexOf(':'));
+        }
+
+        return normalized;
     }
 
     @Override
