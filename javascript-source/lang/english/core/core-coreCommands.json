@@ -4,6 +4,8 @@
     "corecommands.shoutout.online": "Go give $1 a follow at $2 - they are currently playing: $3!",
     "corecommands.shoutoutapi.enable": "!shoutout will now also trigger the Twitch /shoutout command",
     "corecommands.shoutoutapi.disable": "!shoutout will not trigger the Twitch /shoutout command",
+    "corecommands.shoutoutapiqueue.enable": "!shoutout will now use the queue to avoid rate limiting",
+    "corecommands.shoutoutapiqueue.disable": "!shoutout will not try to avoid rate limiting",
     "corecommands.shoutout.no.game": "Hey! Go give $1 a follow at $2!",
     "corecommands.settimevar.usage": "Usage: !settimevar (varName) (Optional: Time to Set)",
     "corecommands.settimevar.success": "Set the timevar $1 to the time $2",

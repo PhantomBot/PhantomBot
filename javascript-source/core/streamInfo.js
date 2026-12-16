@@ -19,7 +19,6 @@
 
 (function () {
     let count = 1;
-    let gamesPlayed;
     let Logger = Packages.com.illusionaryone.Logger;
     let addonsFileSaveInterval;
 

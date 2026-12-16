@@ -209,7 +209,7 @@
             }
 
             if (shoutoutApi) {
-                $.say('/shoutout ' + username);
+                $.shoutoutApi(username);
             }
         }
 
