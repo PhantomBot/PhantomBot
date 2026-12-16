@@ -84,13 +84,18 @@
         if (args.args) {
             let flag = false;
             if (args.event !== undefined && args.event.getArgs !== undefined) {
+                // Viewer-supplied arguments are URL-encoded before substitution
+                // (in all three customapi transformers): raw substitution let a
+                // viewer inject &, #, ../ or extra parameters into the caster's
+                // URL, where (token) secrets ride. Templates that used $n as a
+                // whole URL or host now encode as one component instead.
                 args.args = args.args.replace(/\$([1-9])/g, function (m) {
                     let i = parseInt(m[1]);
                     if (!args.event.getArgs()[i - 1]) {
                         flag = true;
                         return m[0];
                     }
-                    return args.event.getArgs()[i - 1];
+                    return encodeURIComponent(args.event.getArgs()[i - 1]);
                 });
             }
             if (flag) {
@@ -140,7 +145,7 @@
                         flag = true;
                         return m[0];
                     }
-                    return args.event.getArgs()[i - 1];
+                    return encodeURIComponent(args.event.getArgs()[i - 1]);
                 });
             }
             if (flag) {
@@ -245,7 +250,7 @@
                         flag = true;
                         return m[0];
                     }
-                    return args.event.getArgs()[i - 1];
+                    return encodeURIComponent(args.event.getArgs()[i - 1]);
                 });
             }
 
