@@ -233,6 +233,7 @@
     $.bind('webPanelSocketUpdate', function (event) {
         if ($.equalsIgnoreCase(event.getScript(), './core/coreCommands.js')) {
             shoutoutApi = $.getIniDbBoolean('settings', 'shoutoutapi');
+            useShoutoutQueue = $.getIniDbBoolean('settings', 'useshoutoutqueue');
         }
     });
 

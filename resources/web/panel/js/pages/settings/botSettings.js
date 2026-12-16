@@ -22,10 +22,10 @@ $(function () {
     // Get logging settings.
     socket.getDBValues('get_logging_settings', {
         tables: ['settings', 'settings', 'settings', 'settings', 'settings',
-            'settings', 'settings', 'settings', 'settings', 'settings', 'settings'],
+            'settings', 'settings', 'settings', 'settings', 'settings', 'settings', 'settings'],
         keys: ['log.file', 'log.event', 'log.error', 'log_rotate_days',
             'response_@chat', 'response_action', 'whisperMode', 'allowNonModWhispers',
-            'customCommandAtEnabled', 'shoutoutapi', 'op_mode_mod_policy']
+            'customCommandAtEnabled', 'shoutoutapi', 'useshoutoutqueue', 'op_mode_mod_policy']
     }, true, function (e) {
         // Update log event toggle.
         $('#logging-events').val((helpers.isTrue(e['log.event']) ? 'Yes' : 'No'));
@@ -47,6 +47,8 @@ $(function () {
         $('#bot-atenabled').val((helpers.isTrue(e['customCommandAtEnabled']) ? 'Yes' : 'No'));
         // Set shoutout mode.
         $('#bot-shoutout-api').val((helpers.isTrue(e['shoutoutapi']) ? 'Yes' : 'No'));
+        // Set shoutout queue mode.
+        $('#bot-shoutout-api-queue').val((helpers.isTrue(e['useshoutoutqueue']) ? 'Yes' : 'No'));
         // Set op mode mod policy mode.
         $('#op-mode-mod-policy').val(Number(e['op_mode_mod_policy']) || 3);
     });
@@ -65,6 +67,7 @@ $(function () {
                 allowNonModWhispers = $('#bot-allowNonModWhispers').find(':selected').text() === 'Yes',
                 atEnabled = $('#bot-atenabled').find(':selected').text() === 'Yes',
                 shoutoutMode = $('#bot-shoutout-api').find(':selected').text() === 'Yes',
+                useShoutoutQueue = $('#bot-shoutout-api-queue').find(':selected').text() === 'Yes',
                 logDays = $('#log-days'),
                 opModeModPolicy = Number($('#op-mode-mod-policy').val());
 
@@ -77,10 +80,10 @@ $(function () {
                         'settings', 'settings', 'settings', 'settings', 'settings', 'settings'],
                     keys: ['log.file', 'log.event', 'log.error', 'log_rotate_days',
                         'response_@chat', 'response_action', 'whisperMode', 'allowNonModWhispers',
-                        'customCommandAtEnabled', 'shoutoutapi', 'op_mode_mod_policy'],
+                        'customCommandAtEnabled', 'shoutoutapi', 'useshoutoutqueue', 'op_mode_mod_policy'],
                     values: [logChat, logEvents, logErrors, logDays.val(),
                         muteMode, actionMode, whisperMode, allowNonModWhispers,
-                        atEnabled, shoutoutMode, opModeModPolicy]
+                        atEnabled, shoutoutMode, useShoutoutQueue, opModeModPolicy]
                 }, function () {
                     socket.sendCommand('update_logging_settings_cmd', 'reloadlogs', function () {
                         socket.sendCommand('update_misc_settings_cmd', 'reloadmisc', function () {
