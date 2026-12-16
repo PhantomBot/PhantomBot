@@ -108,6 +108,7 @@ Parameters enclosed in parenthesis `( )` are optional when using the command
 | ./core/commandRegister.js | !enablecom [command] | - Enable a command thats been disabled from being used in chat |
 | ./core/coreCommands.js | !shoutout [streamer] | - Give a shout out to a streamer. |
 | ./core/coreCommands.js | !shoutoutapitoggle | - Toggles if the /shoutout API is also sent along with the normal !shoutout response |
+| ./core/coreCommands.js | !shoutoutapiqueuetoggle | - Toggles if the $.shoutoutApi() function should use the queue to avoid rate limiting when sending shoutouts |
 | ./core/coreCommands.js | !synconline (silent) | - Synchronizes the stream status (online/offline); Specifying the silent parameter suppresses success and failure messages |
 | ./core/coreCommands.js | !setcommandrestriction [none/online/offline] [command] (subcommand) | - Set online/offline only restriction for the specific; subcommand is an optional parameter |
 | ./core/initCommands.js | !pbcore usebotname | - Toggles using the bot name for initCommands commands. |
