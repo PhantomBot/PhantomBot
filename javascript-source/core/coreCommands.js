@@ -16,12 +16,89 @@
  */
 
 (function () {
-    let shoutoutApi = $.getSetIniDbBoolean('settings', 'shoutoutapi', true);
+    let shoutoutApi = $.getSetIniDbBoolean('settings', 'shoutoutapi', true),
+        useShoutoutQueue = $.getSetIniDbBoolean('settings', 'useshoutoutqueue', false),
+        nextShoutoutTime = $.systemTime(),
+        shoutoutQueue = [],
+        shoutoutQueueTimer = null;
+
+    /**
+     * Sends a shoutout using the /shoutout API command.
+     * If useShoutoutQueue is enabled, the shoutout will be queued and sent after a delay to avoid rate limiting,
+     * if a shoutout has been sent recently.
+     * 
+     * @param {string} channel The channel to send the shoutout for.
+     */
+    function shoutoutApi(channel) {
+        if (!useShoutoutQueue) {
+            sendShoutoutApi(channel);
+            return;
+        }
+
+        shoutoutQueue.push(channel);
+
+        if (shoutoutQueueTimer === null) {
+            shoutoutQueueTimer = setTimeout(processShoutoutQueue, Math.max(100, nextShoutoutTime - $.systemTime() + 1000));
+        }
+    }
+
+    function processShoutoutQueue() {
+        if (shoutoutQueue.length > 0 && nextShoutoutTime < $.systemTime()) {
+            sendShoutoutApi(shoutoutQueue.shift());
+        }
+        if (shoutoutQueue.length === 0) {
+            shoutoutQueueTimer = null;
+        } else {
+            shoutoutQueueTimer = setTimeout(processShoutoutQueue, Math.max(100, nextShoutoutTime - $.systemTime() + 1000));
+        }
+    }
+
+    function sendShoutoutApi(channel) {
+        nextShoutoutTime = $.systemTime() + 120000;
+        $.say('/shoutout ' + channel);
+    }
+
+    $.bind('eventSubShoutoutCreate', function (event) {
+        if ($.jsString(event.event().broadcasterUserId()) === $.jsString($.viewer.broadcaster().id())) {
+            nextShoutoutTime = event.event().cooldownEndsAt().toInstant().toEpochMilli();
+        }
+    });
+
+    function subscribeEventSub() {
+        let subscriptions = [
+            Packages.com.gmt2001.twitch.eventsub.subscriptions.channel.shoutout.ShoutoutCreate
+        ];
+
+        for (let i in subscriptions) {
+            let newSubscription = new subscriptions[i]($.viewer.broadcaster().id());
+            try {
+                newSubscription.create().block();
+            } catch (ex) {
+                $.log.error(ex);
+            }
+        }
+    }
+
+    setInterval(function(){
+        if (Packages.com.gmt2001.twitch.eventsub.EventSub.instance().sessionId() !== null) {
+            subscribeEventSub();
+        }
+    }, 60 * 60 * 1000);
+
+    /*
+     * @event eventSubWelcome
+     */
+    $.bind('eventSubWelcome', function (event) {
+        if (!event.isReconnect()) {
+            subscribeEventSub();
+        }
+    }, true);
+
     /*
      * @event command
      */
     $.bind('command', function (event) {
-        var sender = event.getSender(),
+        let sender = event.getSender(),
                 command = event.getCommand(),
                 args = event.getArgs(),
                 action = args[0];
@@ -52,7 +129,7 @@
             }
 
             if (shoutoutApi) {
-                $.say('/shoutout ' + streamer);
+                shoutoutApi(streamer);
             }
             /*
              * @commandpath shoutoutapitoggle - Toggles if the /shoutout API is also sent along with the normal !shoutout response
@@ -61,6 +138,13 @@
             shoutoutApi = !shoutoutApi;
             $.setIniDbBoolean('settings', 'shoutoutapi', shoutoutApi);
             $.say($.whisperPrefix(sender) + $.lang.get('corecommands.shoutoutapi.' + (shoutoutApi ? 'enable' : 'disable')));
+            /*
+             * @commandpath shoutoutapiqueuetoggle - Toggles if the $.shoutoutApi() function should use the queue to avoid rate limiting when sending shoutouts
+             */
+        } else if ($.equalsIgnoreCase(command, 'shoutoutapiqueuetoggle')) {
+            useShoutoutQueue = !useShoutoutQueue;
+            $.setIniDbBoolean('settings', 'useshoutoutqueue', useShoutoutQueue);
+            $.say($.whisperPrefix(sender) + $.lang.get('corecommands.shoutoutapiqueue.' + (useShoutoutQueue ? 'enable' : 'disable')));
         } else if ($.equalsIgnoreCase(command, 'settimevar')) {
             if (action === undefined) {
                 $.say($.whisperPrefix(sender) + $.lang.get('corecommands.settimevar.usage', command));
@@ -158,8 +242,11 @@
     $.bind('initReady', function () {
         $.registerChatCommand('./core/coreCommands.js', 'shoutout', $.PERMISSION.Mod);
         $.registerChatCommand('./core/coreCommands.js', 'shoutoutapitoggle', $.PERMISSION.Mod);
+        $.registerChatCommand('./core/coreCommands.js', 'shoutoutapiqueuetoggle', $.PERMISSION.Mod);
         $.registerChatCommand('./core/coreCommands.js', 'settimevar', $.PERMISSION.Mod);
         $.registerChatCommand('./core/coreCommands.js', 'synconline', $.PERMISSION.Mod);
         $.registerChatCommand('./core/coreCommands.js', 'setcommandrestriction', $.PERMISSION.Admin);
     });
+
+    $.shoutoutApi = shoutoutApi;
 })();
