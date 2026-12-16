@@ -286,6 +286,25 @@
     }
 
     /*
+     * @transformer shoutoutapi
+     * @formula (shoutoutapi channel:str) sends a shoutout to the specified channel using the /shoutout command
+     * @labels twitch discord noevent channel stream
+     * @example Caster: !addcom !shoutoutapi (shoutoutapi (1))
+     * User: !shoutoutapi streamer
+     * Bot: /shoutout streamer
+     * @cached
+     */
+    function shoutoutapi(args) {
+        if (args.args) {
+            $.shoutoutapi(args.args.trim());
+        }
+        return {
+            result: '',
+            cache: true
+        }
+    }
+
+    /*
      * @transformer status
      * @formula (status) the current stream title
      * @formula (status channel:str) the current stream title of the specified channel
@@ -430,6 +449,7 @@
         new $.transformers.transformer('hoursround', ['twitch', 'commandevent', 'channel', 'stream'], hoursround),
         new $.transformers.transformer('lasttip', ['twitch', 'discord', 'noevent', 'channel', 'stream'], lasttip),
         new $.transformers.transformer('playtime', ['twitch', 'discord', 'commandevent', 'channel', 'stream'], playtime),
+        new $.transformers.transformer('shoutoutapi', ['twitch', 'discord', 'noevent', 'channel', 'stream'], shoutoutapi),
         new $.transformers.transformer('status', ['twitch', 'discord', 'noevent', 'channel', 'stream'], status),
         new $.transformers.transformer('subscribers', ['twitch', 'discord', 'noevent', 'channel', 'stream'], subscribers),
         new $.transformers.transformer('titleinfo', ['twitch', 'discord', 'noevent', 'channel', 'stream'], titleinfo),
