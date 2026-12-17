@@ -16,7 +16,7 @@
  */
 
 (function () {
-    let shoutoutApi = $.getSetIniDbBoolean('settings', 'shoutoutapi', true),
+    let useShoutoutApi = $.getSetIniDbBoolean('settings', 'shoutoutapi', true),
         useShoutoutQueue = $.getSetIniDbBoolean('settings', 'useshoutoutqueue', false),
         nextShoutoutTime = $.systemTime(),
         shoutoutQueue = [],
@@ -128,16 +128,16 @@
                 $.say($.lang.get('corecommands.shoutout.online', streamerDisplay, streamerURL, streamerGame));
             }
 
-            if (shoutoutApi) {
+            if (useShoutoutApi) {
                 shoutoutApi(streamer);
             }
             /*
              * @commandpath shoutoutapitoggle - Toggles if the /shoutout API is also sent along with the normal !shoutout response
              */
         } else if ($.equalsIgnoreCase(command, 'shoutoutapitoggle')) {
-            shoutoutApi = !shoutoutApi;
-            $.setIniDbBoolean('settings', 'shoutoutapi', shoutoutApi);
-            $.say($.whisperPrefix(sender) + $.lang.get('corecommands.shoutoutapi.' + (shoutoutApi ? 'enable' : 'disable')));
+            useShoutoutApi = !useShoutoutApi;
+            $.setIniDbBoolean('settings', 'shoutoutapi', useShoutoutApi);
+            $.say($.whisperPrefix(sender) + $.lang.get('corecommands.shoutoutapi.' + (useShoutoutApi ? 'enable' : 'disable')));
             /*
              * @commandpath shoutoutapiqueuetoggle - Toggles if the $.shoutoutApi() function should use the queue to avoid rate limiting when sending shoutouts
              */
@@ -232,7 +232,7 @@
      */
     $.bind('webPanelSocketUpdate', function (event) {
         if ($.equalsIgnoreCase(event.getScript(), './core/coreCommands.js')) {
-            shoutoutApi = $.getIniDbBoolean('settings', 'shoutoutapi');
+            useShoutoutApi = $.getIniDbBoolean('settings', 'shoutoutapi');
             useShoutoutQueue = $.getIniDbBoolean('settings', 'useshoutoutqueue');
         }
     });
