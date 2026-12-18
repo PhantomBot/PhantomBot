@@ -152,6 +152,17 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Handles exceptions that are thrown up the stack</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isSameOriginAndHost(io.netty.handler.codec.http.HttpHeaders)" class="member-name-link">isSameOriginAndHost</a><wbr>(<a href="https://netty.io/4.1/api/io/netty/handler/codec/http/HttpHeaders.html" title="class or interface in io.netty.handler.codec.http" class="external-link">HttpHeaders</a>&nbsp;headers)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Checks if the origin and host headers match, considering scheme, host, and port.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isSameOriginAndHost(java.lang.String,java.lang.String)" class="member-name-link">isSameOriginAndHost</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;originHeader,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;hostHeader)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Checks if the origin and host headers match, considering scheme, host, and port.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#listDirectory(io.netty.channel.ChannelHandlerContext,io.netty.handler.codec.http.FullHttpRequest,java.nio.file.Path)" class="member-name-link">listDirectory</a><wbr>(<a href="https://netty.io/4.1/api/io/netty/channel/ChannelHandlerContext.html" title="class or interface in io.netty.channel" class="external-link">ChannelHandlerContext</a>&nbsp;ctx,
  <a href="https://netty.io/4.1/api/io/netty/handler/codec/http/FullHttpRequest.html" title="class or interface in io.netty.handler.codec.http" class="external-link">FullHttpRequest</a>&nbsp;req,
@@ -614,6 +625,34 @@ loadScripts(document, 'script');</script>
 <dd><code>req</code> - The <a href="https://netty.io/4.1/api/io/netty/handler/codec/http/FullHttpRequest.html" title="class or interface in io.netty.handler.codec.http" class="external-link"><code>FullHttpRequest</code></a> containing the request</dd>
 <dt>Returns:</dt>
 <dd>A Map of post data</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="isSameOriginAndHost(io.netty.handler.codec.http.HttpHeaders)">
+<h3>isSameOriginAndHost</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isSameOriginAndHost</span><wbr><span class="parameters">(<a href="https://netty.io/4.1/api/io/netty/handler/codec/http/HttpHeaders.html" title="class or interface in io.netty.handler.codec.http" class="external-link">HttpHeaders</a>&nbsp;headers)</span></div>
+<div class="block">Checks if the origin and host headers match, considering scheme, host, and port.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>headers</code> - The <a href="https://netty.io/4.1/api/io/netty/handler/codec/http/HttpHeaders.html" title="class or interface in io.netty.handler.codec.http" class="external-link"><code>HttpHeaders</code></a> containing the request</dd>
+<dt>Returns:</dt>
+<dd>true if the origin and host match in scheme, host, and port; false otherwise</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="isSameOriginAndHost(java.lang.String,java.lang.String)">
+<h3>isSameOriginAndHost</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isSameOriginAndHost</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;originHeader,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;hostHeader)</span></div>
+<div class="block">Checks if the origin and host headers match, considering scheme, host, and port.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>originHeader</code> - The value of the Origin header from the request</dd>
+<dd><code>hostHeader</code> - The value of the Host header from the request</dd>
+<dt>Returns:</dt>
+<dd>true if the origin and host match in scheme, host, and port; false otherwise</dd>
 </dl>
 </section>
 </li>
