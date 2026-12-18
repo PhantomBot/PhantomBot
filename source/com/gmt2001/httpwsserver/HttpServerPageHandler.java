@@ -48,6 +48,8 @@ import io.netty.util.CharsetUtil;
 import java.io.File;
 import java.io.IOException;
 import java.io.RandomAccessFile;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URLDecoder;
 import java.nio.charset.Charset;
 import java.nio.file.Files;
@@ -887,4 +889,67 @@ public class HttpServerPageHandler extends SimpleChannelInboundHandler<FullHttpR
         return post;
     }
 
+    /**
+     * Checks if the origin and host headers match, considering scheme, host, and port.
+     * 
+     * @param headers The {@link HttpHeaders} containing the request
+     * @return true if the origin and host match in scheme, host, and port; false otherwise
+     */
+    public static boolean isSameOriginAndHost(HttpHeaders headers) {
+        return isSameOriginAndHost(headers.get(HttpHeaderNames.ORIGIN), headers.get(HttpHeaderNames.HOST));
+    }
+
+    /**
+     * Checks if the origin and host headers match, considering scheme, host, and port.
+     * 
+     * @param originHeader The value of the Origin header from the request
+     * @param hostHeader The value of the Host header from the request
+     * @return true if the origin and host match in scheme, host, and port; false otherwise
+     */
+    public static boolean isSameOriginAndHost(String originHeader, String hostHeader) {
+        if (originHeader == null) {
+            return true;
+        }
+
+        if (hostHeader == null || hostHeader.isBlank()) {
+            return false;
+        }
+
+        try {
+            URI originUri = new URI(originHeader);
+            String originHost = originUri.getHost();
+            if (originHost == null) {
+                return false;
+            }
+
+            // Parse Host header (supports domain, IPv4, IPv6 in brackets, and optional :port)
+            URI hostUri = new URI("http://" + hostHeader);
+            String targetHost = hostUri.getHost();
+            if (targetHost == null || !originHost.equalsIgnoreCase(targetHost)) {
+                return false;
+            }
+
+            // Normalize default ports (80 for http, 443 for https) when comparing
+            int originPort = normalizePort(originUri.getPort(), originUri.getScheme());
+            int targetPort = normalizePort(hostUri.getPort(), originUri.getScheme());
+
+            return originPort == targetPort;
+        } catch (URISyntaxException e) {
+            return false;
+        }
+    }
+
+    /**
+     * Normalizes the port number for comparison, treating -1 as the default port for the given scheme (80 for http, 443 for https).
+     * 
+     * @param port The port number from the URI
+     * @param scheme The scheme of the URI (e.g., "http" or "https")
+     * @return The normalized port number, where -1 is replaced with the default port for the scheme; otherwise, returns the original port number.
+     */
+    private static int normalizePort(int port, String scheme) {
+        if (port != -1) {
+            return port;
+        }
+        return "https".equalsIgnoreCase(scheme) ? 443 : 80;
+    }
 }

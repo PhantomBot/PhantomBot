@@ -16,6 +16,7 @@
  */
 package com.gmt2001.httpwsserver.auth;
 
+import com.gmt2001.httpwsserver.HttpServerPageHandler;
 import com.gmt2001.httpwsserver.WebSocketFrameHandler;
 import com.mcawful.PanelSessionManager;
 import io.netty.channel.ChannelHandlerContext;
@@ -294,7 +295,10 @@ public class WsSharedRWTokenAuthenticationHandler implements WsAuthenticationHan
             return false;
         }
 
-        if (this.allowPaneluser && PhantomBot.instance().getHTTPPanelAndYTHandler().getAuthHandler().isAuthorized(ctx, headers)) {
+
+        if (this.allowPaneluser
+            && HttpServerPageHandler.isSameOriginAndHost(headers)
+            && PhantomBot.instance().getHTTPPanelAndYTHandler().getAuthHandler().isAuthorized(ctx, headers)) {
             PanelUser user = PanelUserHandler.checkLoginAndGetUserB64(HttpBasicAuthenticationHandler.getAuthorizationString(headers), null);
             com.gmt2001.Console.debug.println("user=" + (user == null ? "null" : user.getUsername() + (user.isConfigUser() ? " (config)" : "")));
             if (user != null) {
