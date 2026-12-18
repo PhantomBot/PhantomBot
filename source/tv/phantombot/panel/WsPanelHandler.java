@@ -191,7 +191,7 @@ public class WsPanelHandler implements WsFrameHandler {
             return;
         }
 
-        com.gmt2001.Console.out.println("Panel command from " + user.getUsername() + " (" + username + "): " + command);
+        com.gmt2001.Console.out.println("Panel command from " + (user.getUsername() != null ? user.getUsername() : "CONFIG") + " (" + username + "): " + command);
 
         if (!jso.has("command_sync")) {
             PhantomBot.instance().handleCommand(username, command);
