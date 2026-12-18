@@ -320,6 +320,27 @@ public final class PanelUserHandler {
     private static final List<String> READ_ONLY_COMMANDS = List.of("synconline silent", "reloadaudiopanelhooks");
 
     /**
+     * Allowed sections with {@link Permission#READ_ONLY read only permission}
+     *
+     * @implNote All section names MUST be lowercase in this variable
+     */
+    private static final List<String> READ_ONLY_SECTIONS = List.of("dashboard");
+
+    /**
+     * If script is listed under the key section and args[0] is listed under the value list, then the script is allowed with {@link Permission#READ_ONLY read only permission}
+     *
+     * @implNote All section and argument values MUST be lowercase in this variable
+     */
+    private static final Map<String, List<String>> READ_ONLY_SECTION_SCRIPTS_WITH_ARG0 = Map.ofEntries(
+        Map.entry("loyalty", List.of("redeemable-get-managed", "redeemable-reload-managed"))
+    );
+
+    /**
+     * Case-insensitive list of scripts that are only allowed to be accessed by the config user
+     */
+    private static final List<String> CONFIG_USER_ONLY_SCRIPTS = List.of("donationscache.java", SocialPlatformRegistry.PANEL_SCRIPT);
+
+    /**
      * Messages for use as responses to the web panel
      */
     public enum PanelMessage {
@@ -1305,12 +1326,16 @@ public final class PanelUserHandler {
         if (user.getUserType() == PanelUser.Type.CONFIG) {
             return true;
         }
+
         script = script.toLowerCase();
-        if (script.equalsIgnoreCase("donationscache.java") || script.equalsIgnoreCase(SocialPlatformRegistry.PANEL_SCRIPT)) {
-            com.gmt2001.Console.err
-                    .println("Script access denied to script " + script + " for user " + user.getUsername());
-            return false;
+        for (String configOnlyScript: CONFIG_USER_ONLY_SCRIPTS) {
+            if (script.equalsIgnoreCase(configOnlyScript)) {
+                com.gmt2001.Console.err
+                        .println("Script access denied to script " + script + " for user " + user.getUsername());
+                return false;
+            }
         }
+
         if (script.equalsIgnoreCase("restartrunner")) {
             if (user.canRestartBot()) {
                 return true;
@@ -1322,12 +1347,15 @@ public final class PanelUserHandler {
 
         section = sectionConvert(section);
         boolean isWriteAction = true;
-        if (PANEL_SECTION_SCRIPTS.get("loyalty").contains(script) && args.length > 0 &&
-                (args[0].equalsIgnoreCase("redeemable-get-managed")
-                        || args[0].equalsIgnoreCase("redeemable-reload-managed"))) {
-            isWriteAction = false;
+        for (Map.Entry<String, List<String>> entry: READ_ONLY_SECTION_SCRIPTS_WITH_ARG0.entrySet()) {
+            if (PANEL_SECTION_SCRIPTS.get(entry.getKey()).contains(script) && args.length > 0 &&
+                entry.getValue().contains(args[0].toLowerCase())) {
+                isWriteAction = false;
+                break;
+            }
         }
-        if (section.equalsIgnoreCase("dashboard")) {
+        
+        if (READ_ONLY_SECTIONS.contains(section)) {
             isWriteAction = false;
         }
 
