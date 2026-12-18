@@ -90,7 +90,7 @@
                         flag = true;
                         return m[0];
                     }
-                    return args.event.getArgs()[i - 1];
+                    return encodeURIComponent(args.event.getArgs()[i - 1]);
                 });
             }
             if (flag) {
@@ -140,7 +140,7 @@
                         flag = true;
                         return m[0];
                     }
-                    return args.event.getArgs()[i - 1];
+                    return encodeURIComponent(args.event.getArgs()[i - 1]);
                 });
             }
             if (flag) {
@@ -245,7 +245,7 @@
                         flag = true;
                         return m[0];
                     }
-                    return args.event.getArgs()[i - 1];
+                    return encodeURIComponent(args.event.getArgs()[i - 1]);
                 });
             }
 

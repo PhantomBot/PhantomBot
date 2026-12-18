@@ -34,6 +34,8 @@ import java.nio.charset.Charset;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 import java.util.Set;
 
@@ -64,6 +66,7 @@ public class HttpSetupHandler implements HttpRequestHandler {
     );
     private HttpAuthenticationHandler authHandlerToken;
     private String token;
+    private Instant tokenExpires = Instant.now();
 
     public HttpSetupHandler() {
         this.authHandler = new HttpBasicAuthenticationHandler("PhantomBot Web OAuth", CaselessProperties.instance().getProperty("paneluser", "panel"),
@@ -98,17 +101,19 @@ public class HttpSetupHandler implements HttpRequestHandler {
         boolean isPanelLogin = this.authHandler.isAuthorized(ctx, req) || PanelPasskeyHandler.isMainLoginSession(req.headers());
 
         if ((!CaselessProperties.instance().getPropertyAsBoolean("allowpanelusertosetup", true) || !isPanelLogin)
-                && !this.authHandlerToken.checkAuthorization(ctx, req)) {
+                && (!this.authHandlerToken.checkAuthorization(ctx, req) || Instant.now().isAfter(tokenExpires))) {
             String extra = "";
             if (isPanelLogin) {
                 extra = "The+panel+login+is+disabled+for+the+Setup+page%0A";
             }
             this.token = PhantomBot.generateRandomString(TOKENLEN);
+            this.tokenExpires = Instant.now().plus(15, ChronoUnit.MINUTES);
             this.authHandlerToken = new HttpBasicAuthenticationHandler("PhantomBot Web OAuth", "Token", this.token, "/panel/login/?message=" + extra + "A+login+for+the+Setup+page+is+available+in+the+console");
 
             com.gmt2001.Console.out.println();
             com.gmt2001.Console.out.println("User for Setup Login: Token");
             com.gmt2001.Console.out.println("Password for Setup Login: " + this.token);
+            com.gmt2001.Console.out.println("This temporary login will expire in 15 minutes.");
             com.gmt2001.Console.out.println();
             return;
         }
