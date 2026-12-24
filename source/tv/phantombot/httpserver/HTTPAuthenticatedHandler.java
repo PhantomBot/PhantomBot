@@ -18,6 +18,7 @@ package tv.phantombot.httpserver;
 
 import com.gmt2001.PathValidator;
 import com.gmt2001.httpwsserver.HttpRequestHandler;
+import com.gmt2001.httpwsserver.HttpRequestHoldHandler;
 import com.gmt2001.httpwsserver.HttpServerPageHandler;
 import com.gmt2001.httpwsserver.auth.HttpAuthenticationHandler;
 import com.gmt2001.httpwsserver.auth.HttpSharedTokenOrPasswordAuthenticationHandler;
@@ -424,7 +425,8 @@ public class HTTPAuthenticatedHandler implements HttpRequestHandler {
      *
      * When {@code result} is {@code true}, the reply is {@code 200 OK} with the following JSON object
      * <ul>
-     * <li>{@code status} - {@code sent} for a chat message; otherwise, the lowercase name of a {@link CommandResult.Status}</li>
+     * <li>{@code status} - {@code queued} for a chat message, which does not confirm that it was delivered; otherwise, the lowercase name of a
+     * {@link CommandResult.Status}</li>
      * <li>{@code command} - The command the status applies to. If an alias was sent, this is the command that the alias resolved to. Not present for a
      * chat message</li>
      * <li>{@code retryAfter} - The remaining cooldown, in seconds. Only present when the status is {@code cooldown}</li>
@@ -478,7 +480,7 @@ public class HTTPAuthenticatedHandler implements HttpRequestHandler {
         com.gmt2001.Console.debug.println("200" + req.method().asciiName() + ": irc " + user + " -> " + msg);
 
         if (wantsResult) {
-            HttpServerPageHandler.sendHttpResponse(ctx, req, HttpServerPageHandler.prepareHttpResponse(HttpResponseStatus.OK, new JSONObject().put("status", "sent").toString(), "json"));
+            HttpServerPageHandler.sendHttpResponse(ctx, req, HttpServerPageHandler.prepareHttpResponse(HttpResponseStatus.OK, new JSONObject().put("status", "queued").toString(), "json"));
             return;
         }
 
@@ -486,7 +488,8 @@ public class HTTPAuthenticatedHandler implements HttpRequestHandler {
     }
 
     /**
-     * Replies with the outcome of a command, once it is known. Does not block
+     * Replies with the outcome of a command, once it is known. Does not block, but holds back any other requests on the same connection until the
+     * reply has been sent, since HTTP requires responses to be in the same order as the requests
      *
      * @param ctx The {@link ChannelHandlerContext} of the session
      * @param req The {@link FullHttpRequest} containing the request
@@ -495,17 +498,22 @@ public class HTTPAuthenticatedHandler implements HttpRequestHandler {
     private void sendCommandResult(ChannelHandlerContext ctx, FullHttpRequest req, CommandEvent event) {
         CommandResult pending = new CommandResult(CommandResult.Status.PENDING, event.getCommand(), 0);
 
+        HttpRequestHoldHandler.hold(ctx.channel());
         event.resultMono().timeout(COMMAND_RESULT_TIMEOUT, Mono.just(pending)).subscribe(result -> {
-            JSONObject jso = new JSONObject();
-            jso.put("status", result.status().name().toLowerCase(Locale.ROOT));
-            jso.put("command", result.command());
+            try {
+                JSONObject jso = new JSONObject();
+                jso.put("status", result.status().name().toLowerCase(Locale.ROOT));
+                jso.put("command", result.command());
 
-            if (result.status() == CommandResult.Status.COOLDOWN) {
-                jso.put("retryAfter", result.retryAfter());
+                if (result.status() == CommandResult.Status.COOLDOWN) {
+                    jso.put("retryAfter", result.retryAfter());
+                }
+
+                com.gmt2001.Console.debug.println("200 " + req.method().asciiName() + ": irc " + event.getSender() + " -> !" + event.getCommand() + " = " + jso.toString());
+                HttpServerPageHandler.sendHttpResponse(ctx, req, HttpServerPageHandler.prepareHttpResponse(HttpResponseStatus.OK, jso.toString(), "json"));
+            } finally {
+                HttpRequestHoldHandler.release(ctx.channel());
             }
-
-            com.gmt2001.Console.debug.println("200 " + req.method().asciiName() + ": irc " + event.getSender() + " -> !" + event.getCommand() + " = " + jso.toString());
-            HttpServerPageHandler.sendHttpResponse(ctx, req, HttpServerPageHandler.prepareHttpResponse(HttpResponseStatus.OK, jso.toString(), "json"));
         }, com.gmt2001.Console.err::printStackTrace);
     }
 

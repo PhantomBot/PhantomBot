@@ -79,6 +79,7 @@ class HTTPWSServerInitializer extends ChannelInitializer<SocketChannel> {
         pipeline.addLast(new WebSocketServerProtocolHandler("/ws", null, true, 65536, false, true));
         pipeline.addLast(new HttpContentCompressor());
         pipeline.addLast(new ChunkedWriteHandler());   
+        pipeline.addLast(new HttpRequestHoldHandler());
         pipeline.addLast("pagehandler", new HttpServerPageHandler());
         pipeline.addLast("wshandler", new WebSocketFrameHandler());
     }

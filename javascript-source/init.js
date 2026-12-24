@@ -23,6 +23,7 @@
 
 (function () {
     let isReady = false,
+            isInitialized = false,
             modules = [],
             hooks = [],
             jsOnlyHooks = ['initReady'],
@@ -662,6 +663,7 @@
                         isReady = true;
                         consoleLn($.botName + ' ready!');
                         callHook('initReady', null, false);
+                        isInitialized = true;
                         releaseHooks();
                     }
                     callHook('ircChannelJoin', event, false);
@@ -699,8 +701,8 @@
                         if ($.inidb.exists('disabledCommands', command)) {
                             event.result(CommandStatus.DISABLED);
                         } else {
-                            // Most commands are not registered until the bot is ready.
-                            event.result(isReady ? CommandStatus.NOT_FOUND : CommandStatus.NOT_READY);
+                            // Most commands are registered by the initReady hooks.
+                            event.result(isInitialized ? CommandStatus.NOT_FOUND : CommandStatus.NOT_READY);
                         }
                         if (!event.isHandeled()) {
                             if ($.inidb.exists('disabledCommands', command)) {
@@ -836,7 +838,8 @@
                         $.inidb.incr('points', sender, $.getCommandPay(command));
                     }
                 } catch (ex) {
-                    event.result(CommandStatus.ERROR);
+                    // The core functions used above do not exist until the scripts have been loaded.
+                    event.result(isInitialized ? CommandStatus.ERROR : CommandStatus.NOT_READY);
                     handleException('command', ex);
                 }
             });
