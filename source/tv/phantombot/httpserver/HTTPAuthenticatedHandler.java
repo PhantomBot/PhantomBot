@@ -33,13 +33,18 @@ import java.nio.charset.Charset;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.Duration;
 import java.util.Arrays;
+import java.util.Locale;
 import java.util.Objects;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONStringer;
+import reactor.core.publisher.Mono;
 import tv.phantombot.PhantomBot;
+import tv.phantombot.event.command.CommandEvent;
+import tv.phantombot.event.command.CommandResult;
 
 /**
  *
@@ -48,6 +53,10 @@ import tv.phantombot.PhantomBot;
 public class HTTPAuthenticatedHandler implements HttpRequestHandler {
 
     private static final String[] BLOCKED_DB_QUERY_TABLES = new String[]{"commandtoken", "apisecrets"};
+    /**
+     * How long to wait for the outcome of a command before replying with {@link CommandResult.Status#PENDING}
+     */
+    private static final Duration COMMAND_RESULT_TIMEOUT = Duration.ofSeconds(5);
     private HttpAuthenticationHandler authHandler;
 
     public HTTPAuthenticatedHandler(String webAuth, String myPassword) {
@@ -402,9 +411,32 @@ public class HTTPAuthenticatedHandler implements HttpRequestHandler {
         }
     }
 
+    /**
+     * Sends a chat message as the bot, or runs a command if the message starts with {@code !}
+     *
+     * The parameters can be sent as headers, or as a JSON object in the request body. The body takes priority
+     * <ul>
+     * <li>{@code user} - The user to run the command as</li>
+     * <li>{@code message} - The message or command. A message starting with {@code \!} is sent to chat with the backslash removed</li>
+     * <li>{@code result} - Optional. If {@code true}, the outcome is returned as JSON, instead of replying {@code event posted} without waiting to
+     * see if the command was accepted</li>
+     * </ul>
+     *
+     * When {@code result} is {@code true}, the reply is {@code 200 OK} with the following JSON object
+     * <ul>
+     * <li>{@code status} - {@code sent} for a chat message; otherwise, the lowercase name of a {@link CommandResult.Status}</li>
+     * <li>{@code command} - The command the status applies to. If an alias was sent, this is the command that the alias resolved to. Not present for a
+     * chat message</li>
+     * <li>{@code retryAfter} - The remaining cooldown, in seconds. Only present when the status is {@code cooldown}</li>
+     * </ul>
+     *
+     * @param ctx The {@link ChannelHandlerContext} of the session
+     * @param req The {@link FullHttpRequest} containing the request
+     */
     private void putIrc(ChannelHandlerContext ctx, FullHttpRequest req) {
         String user = req.headers().get("user");
         String msg = req.headers().get("message");
+        boolean wantsResult = "true".equalsIgnoreCase(req.headers().get("result"));
         String body = req.content().toString(Charset.forName("UTF-8"));
         if (body.length() > 0 && body.startsWith("{") && body.endsWith("}")) {
             try {
@@ -415,6 +447,7 @@ public class HTTPAuthenticatedHandler implements HttpRequestHandler {
                 if (jso.has("message")) {
                     msg = jso.getString("message");
                 }
+                wantsResult = jso.optBoolean("result", wantsResult);
             } catch (JSONException ex) {
                 com.gmt2001.Console.err.logStackTrace(ex);
             }
@@ -426,7 +459,12 @@ public class HTTPAuthenticatedHandler implements HttpRequestHandler {
         }
 
         if (msg.charAt(0) == '!') {
-            PhantomBot.instance().handleCommand(user, msg.substring(1));
+            CommandEvent event = PhantomBot.instance().handleCommand(user, msg.substring(1));
+
+            if (wantsResult) {
+                sendCommandResult(ctx, req, event);
+                return;
+            }
         } else if (PhantomBot.instance().getSession() != null) {
             if (msg.startsWith("\\!")) {
                 msg = msg.substring(1);
@@ -438,7 +476,37 @@ public class HTTPAuthenticatedHandler implements HttpRequestHandler {
         }
 
         com.gmt2001.Console.debug.println("200" + req.method().asciiName() + ": irc " + user + " -> " + msg);
+
+        if (wantsResult) {
+            HttpServerPageHandler.sendHttpResponse(ctx, req, HttpServerPageHandler.prepareHttpResponse(HttpResponseStatus.OK, new JSONObject().put("status", "sent").toString(), "json"));
+            return;
+        }
+
         HttpServerPageHandler.sendHttpResponse(ctx, req, HttpServerPageHandler.prepareHttpResponse(HttpResponseStatus.OK, "event posted".getBytes(Charset.forName("UTF-8")), "plain"));
+    }
+
+    /**
+     * Replies with the outcome of a command, once it is known. Does not block
+     *
+     * @param ctx The {@link ChannelHandlerContext} of the session
+     * @param req The {@link FullHttpRequest} containing the request
+     * @param event The {@link CommandEvent} to reply with the outcome of
+     */
+    private void sendCommandResult(ChannelHandlerContext ctx, FullHttpRequest req, CommandEvent event) {
+        CommandResult pending = new CommandResult(CommandResult.Status.PENDING, event.getCommand(), 0);
+
+        event.resultMono().timeout(COMMAND_RESULT_TIMEOUT, Mono.just(pending)).subscribe(result -> {
+            JSONObject jso = new JSONObject();
+            jso.put("status", result.status().name().toLowerCase(Locale.ROOT));
+            jso.put("command", result.command());
+
+            if (result.status() == CommandResult.Status.COOLDOWN) {
+                jso.put("retryAfter", result.retryAfter());
+            }
+
+            com.gmt2001.Console.debug.println("200 " + req.method().asciiName() + ": irc " + event.getSender() + " -> !" + event.getCommand() + " = " + jso.toString());
+            HttpServerPageHandler.sendHttpResponse(ctx, req, HttpServerPageHandler.prepareHttpResponse(HttpResponseStatus.OK, jso.toString(), "json"));
+        }, com.gmt2001.Console.err::printStackTrace);
     }
 
     private void putLang(ChannelHandlerContext ctx, FullHttpRequest req) {

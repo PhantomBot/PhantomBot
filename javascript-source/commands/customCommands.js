@@ -33,17 +33,26 @@
      * @param {string} args
      * @param {object} tags
      * @param {string} alias
+     * @param {CommandEvent} source - if set, the outcome of the command is reported to the subscribers of this event
      */
-    function runCommand(username, command, args, tags, alias) {
+    function runCommand(username, command, args, tags, alias, source) {
+        let event;
+
         if (alias === undefined) {
             alias = null;
         }
 
         if (tags !== undefined) {
-            EventBus.instance().postAsync(new CommandEvent(username, command, alias, args, tags));
+            event = new CommandEvent(username, command, alias, args, tags);
         } else {
-            EventBus.instance().postAsync(new CommandEvent(username, command, alias, args));
+            event = new CommandEvent(username, command, alias, args);
         }
+
+        if (source !== undefined && source !== null) {
+            event.reportResultTo(source);
+        }
+
+        EventBus.instance().postAsync(event);
     }
 
     /*
