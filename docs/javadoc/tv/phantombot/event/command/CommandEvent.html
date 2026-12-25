@@ -203,6 +203,27 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Method that parses the command arguments.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#reportResultTo(tv.phantombot.event.command.CommandEvent)" class="member-name-link">reportResultTo</a><wbr>(<a href="CommandEvent.html" title="class in tv.phantombot.event.command">CommandEvent</a>&nbsp;source)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Causes the outcome of this command to be reported to the subscribers of another command, such as the alias that triggered this command.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#result(tv.phantombot.event.command.CommandResult.Status)" class="member-name-link">result</a><wbr>(<a href="CommandResult.Status.html" title="enum class in tv.phantombot.event.command">CommandResult.Status</a>&nbsp;status)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Reports the outcome of this command.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#result(tv.phantombot.event.command.CommandResult.Status,int)" class="member-name-link">result</a><wbr>(<a href="CommandResult.Status.html" title="enum class in tv.phantombot.event.command">CommandResult.Status</a>&nbsp;status,
+ int&nbsp;retryAfter)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Reports the outcome of this command.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://projectreactor.io/docs/core/release/api/reactor/core/publisher/Mono.html" title="class or interface in reactor.core.publisher" class="external-link">Mono</a>&lt;<a href="CommandResult.html" title="class in tv.phantombot.event.command">CommandResult</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resultMono()" class="member-name-link">resultMono</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns a <a href="https://projectreactor.io/docs/core/release/api/reactor/core/publisher/Mono.html" title="class or interface in reactor.core.publisher" class="external-link"><code>Mono</code></a> which emits the outcome of this command, once it has been reported.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -381,6 +402,54 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><code>true</code> if handeled</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="result(tv.phantombot.event.command.CommandResult.Status)">
+<h3>result</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">result</span><wbr><span class="parameters">(<a href="CommandResult.Status.html" title="enum class in tv.phantombot.event.command">CommandResult.Status</a>&nbsp;status)</span></div>
+<div class="block">Reports the outcome of this command. Only the first reported outcome is kept</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>status</code> - The outcome</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="result(tv.phantombot.event.command.CommandResult.Status,int)">
+<h3>result</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">result</span><wbr><span class="parameters">(<a href="CommandResult.Status.html" title="enum class in tv.phantombot.event.command">CommandResult.Status</a>&nbsp;status,
+ int&nbsp;retryAfter)</span></div>
+<div class="block">Reports the outcome of this command. Only the first reported outcome is kept</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>status</code> - The outcome</dd>
+<dd><code>retryAfter</code> - The number of seconds until the command can be used again</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="resultMono()">
+<h3>resultMono</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://projectreactor.io/docs/core/release/api/reactor/core/publisher/Mono.html" title="class or interface in reactor.core.publisher" class="external-link">Mono</a>&lt;<a href="CommandResult.html" title="class in tv.phantombot.event.command">CommandResult</a>&gt;</span>&nbsp;<span class="element-name">resultMono</span>()</div>
+<div class="block">Returns a <a href="https://projectreactor.io/docs/core/release/api/reactor/core/publisher/Mono.html" title="class or interface in reactor.core.publisher" class="external-link"><code>Mono</code></a> which emits the outcome of this command, once it has been reported. There is no guarantee that an outcome is ever
+ reported, so subscribers should set a timeout</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The <a href="https://projectreactor.io/docs/core/release/api/reactor/core/publisher/Mono.html" title="class or interface in reactor.core.publisher" class="external-link"><code>Mono</code></a></dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="reportResultTo(tv.phantombot.event.command.CommandEvent)">
+<h3>reportResultTo</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">reportResultTo</span><wbr><span class="parameters">(<a href="CommandEvent.html" title="class in tv.phantombot.event.command">CommandEvent</a>&nbsp;source)</span></div>
+<div class="block">Causes the outcome of this command to be reported to the subscribers of another command, such as the alias that triggered this command. Must
+ be called before this event is posted</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>source</code> - The command to report to</dd>
 </dl>
 </section>
 </li>

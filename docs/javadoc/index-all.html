@@ -280,6 +280,10 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="tv/phantombot/panel/WsAlertsPollsHandler.html#alertText(java.lang.String,java.lang.String,float)" class="member-name-link">alertText(String, String, float)</a> - Method in class tv.phantombot.panel.<a href="tv/phantombot/panel/WsAlertsPollsHandler.html" title="class in tv.phantombot.panel">WsAlertsPollsHandler</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.Status.html#ALIAS_DISPATCHED" class="member-name-link">ALIAS_DISPATCHED</a> - Enum constant in enum class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.Status.html" title="enum class in tv.phantombot.event.command">CommandResult.Status</a></dt>
+<dd>
+<div class="block">The command is an alias of multiple commands, which have all been dispatched.</div>
+</dd>
 <dt><a href="com/gmt2001/httpwsserver/WsSslErrorHandler.html#ALLOWNONSSLPATHS" class="member-name-link">ALLOWNONSSLPATHS</a> - Static variable in class com.gmt2001.httpwsserver.<a href="com/gmt2001/httpwsserver/WsSslErrorHandler.html" title="class in com.gmt2001.httpwsserver">WsSslErrorHandler</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/gmt2001/TestData.html#AllRedeemableIds()" class="member-name-link">AllRedeemableIds()</a> - Static method in class com.gmt2001.<a href="com/gmt2001/TestData.html" title="class in com.gmt2001">TestData</a></dt>
@@ -1189,6 +1193,8 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">The number of Channel Points won.</div>
 </dd>
+<dt><a href="com/gmt2001/httpwsserver/HttpRequestHoldHandler.html#channelRead(io.netty.channel.ChannelHandlerContext,java.lang.Object)" class="member-name-link">channelRead(ChannelHandlerContext, Object)</a> - Method in class com.gmt2001.httpwsserver.<a href="com/gmt2001/httpwsserver/HttpRequestHoldHandler.html" title="class in com.gmt2001.httpwsserver">HttpRequestHoldHandler</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/gmt2001/httpwsserver/RequestLogger.html#channelRead(io.netty.channel.ChannelHandlerContext,java.lang.Object)" class="member-name-link">channelRead(ChannelHandlerContext, Object)</a> - Method in class com.gmt2001.httpwsserver.<a href="com/gmt2001/httpwsserver/RequestLogger.html" title="class in com.gmt2001.httpwsserver">RequestLogger</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/gmt2001/httpwsserver/HttpServerPageHandler.html#channelRead0(io.netty.channel.ChannelHandlerContext,io.netty.handler.codec.http.FullHttpRequest)" class="member-name-link">channelRead0(ChannelHandlerContext, FullHttpRequest)</a> - Method in class com.gmt2001.httpwsserver.<a href="com/gmt2001/httpwsserver/HttpServerPageHandler.html" title="class in com.gmt2001.httpwsserver">HttpServerPageHandler</a></dt>
@@ -1529,6 +1535,10 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/gmt2001/twitch/tmi/TMIMessage.html#command()" class="member-name-link">command()</a> - Method in class com.gmt2001.twitch.tmi.<a href="com/gmt2001/twitch/tmi/TMIMessage.html" title="class in com.gmt2001.twitch.tmi">TMIMessage</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.html#command()" class="member-name-link">command()</a> - Method in record class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.html" title="class in tv.phantombot.event.command">CommandResult</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./tv/phantombot/event/command/CommandResult.html#param-command"><code>command</code></a> record component.</div>
+</dd>
 <dt><a href="tv/phantombot/PhantomBot.html#command(tv.phantombot.event.command.CommandEvent)" class="member-name-link">command(CommandEvent)</a> - Method in class tv.phantombot.<a href="tv/phantombot/PhantomBot.html" title="class in tv.phantombot">PhantomBot</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="tv/phantombot/event/command/CommandEvent.html" class="type-name-link" title="class in tv.phantombot.event.command">CommandEvent</a> - Class in <a href="tv/phantombot/event/command/package-summary.html">tv.phantombot.event.command</a></dt>
@@ -1548,6 +1558,18 @@ loadScripts(document, 'script');</script>
 <dt><a href="tv/phantombot/event/command/CommandEvent.html#%3Cinit%3E(java.lang.String,java.lang.String,java.lang.String,java.util.Map)" class="member-name-link">CommandEvent(String, String, String, Map&lt;String, String&gt;)</a> - Constructor for class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandEvent.html" title="class in tv.phantombot.event.command">CommandEvent</a></dt>
 <dd>
 <div class="block">Class constructor for this event.</div>
+</dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.html" class="type-name-link" title="class in tv.phantombot.event.command">CommandResult</a> - Record Class in <a href="tv/phantombot/event/command/package-summary.html">tv.phantombot.event.command</a></dt>
+<dd>
+<div class="block">The outcome of dispatching a <a href="tv/phantombot/event/command/CommandEvent.html" title="class in tv.phantombot.event.command"><code>CommandEvent</code></a></div>
+</dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.html#%3Cinit%3E(tv.phantombot.event.command.CommandResult.Status,java.lang.String,int)" class="member-name-link">CommandResult(CommandResult.Status, String, int)</a> - Constructor for record class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.html" title="class in tv.phantombot.event.command">CommandResult</a></dt>
+<dd>
+<div class="block">Creates an instance of a <code>CommandResult</code> record class.</div>
+</dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.Status.html" class="type-name-link" title="enum class in tv.phantombot.event.command">CommandResult.Status</a> - Enum Class in <a href="tv/phantombot/event/command/package-summary.html">tv.phantombot.event.command</a></dt>
+<dd>
+<div class="block">Possible outcomes</div>
 </dd>
 <dt><a href="com/gmt2001/twitch/tmi/processors/AbstractTMIProcessor.html#commands" class="member-name-link">commands</a> - Variable in class com.gmt2001.twitch.tmi.processors.<a href="com/gmt2001/twitch/tmi/processors/AbstractTMIProcessor.html" title="class in com.gmt2001.twitch.tmi.processors">AbstractTMIProcessor</a></dt>
 <dd>
@@ -1751,6 +1773,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/mcawful/PanelSessionManager.html#COOKIE" class="member-name-link">COOKIE</a> - Static variable in class com.mcawful.<a href="com/mcawful/PanelSessionManager.html" title="class in com.mcawful">PanelSessionManager</a></dt>
 <dd>
 <div class="block">Name of the cookie that holds the session ID</div>
+</dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.Status.html#COOLDOWN" class="member-name-link">COOLDOWN</a> - Enum constant in enum class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.Status.html" title="enum class in tv.phantombot.event.command">CommandResult.Status</a></dt>
+<dd>
+<div class="block">The command is on cooldown</div>
 </dd>
 <dt><a href="com/gmt2001/twitch/eventsub/subscriptions/channel/shoutout/ShoutoutCreate.html#cooldownEndsAt()" class="member-name-link">cooldownEndsAt()</a> - Method in class com.gmt2001.twitch.eventsub.subscriptions.channel.shoutout.<a href="com/gmt2001/twitch/eventsub/subscriptions/channel/shoutout/ShoutoutCreate.html" title="class in com.gmt2001.twitch.eventsub.subscriptions.channel.shoutout">ShoutoutCreate</a></dt>
 <dd>
@@ -2383,6 +2409,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Helper to handle digesting a string</div>
 </dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.Status.html#DISABLED" class="member-name-link">DISABLED</a> - Enum constant in enum class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.Status.html" title="enum class in tv.phantombot.event.command">CommandResult.Status</a></dt>
+<dd>
+<div class="block">The command is disabled</div>
+</dd>
 <dt><a href="tv/phantombot/discord/DiscordAPI.ConnectionState.html#DISCONNECTED" class="member-name-link">DISCONNECTED</a> - Enum constant in enum class tv.phantombot.discord.<a href="tv/phantombot/discord/DiscordAPI.ConnectionState.html" title="enum class in tv.phantombot.discord">DiscordAPI.ConnectionState</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="tv/phantombot/discord/DiscordAPI.html" class="type-name-link" title="class in tv.phantombot.discord">DiscordAPI</a> - Class in <a href="tv/phantombot/discord/package-summary.html">tv.phantombot.discord</a></dt>
@@ -2884,6 +2914,10 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="tv/phantombot/cache/TwitchTeamsCache.Team.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class tv.phantombot.cache.<a href="tv/phantombot/cache/TwitchTeamsCache.Team.html" title="class in tv.phantombot.cache">TwitchTeamsCache.Team</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.html" title="class in tv.phantombot.event.command">CommandResult</a></dt>
+<dd>
+<div class="block">Indicates whether some other object is "equal to" this one.</div>
+</dd>
 <dt><a href="tv/phantombot/httpserver/HTTPAuthenticatedHandler.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class tv.phantombot.httpserver.<a href="tv/phantombot/httpserver/HTTPAuthenticatedHandler.html" title="class in tv.phantombot.httpserver">HTTPAuthenticatedHandler</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="tv/phantombot/httpserver/HTTPOAuthHandler.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class tv.phantombot.httpserver.<a href="tv/phantombot/httpserver/HTTPOAuthHandler.html" title="class in tv.phantombot.httpserver">HTTPOAuthHandler</a></dt>
@@ -2913,6 +2947,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="tv/phantombot/panel/PanelUser/PanelUserHandler.PanelMessage.html#Error" class="member-name-link">Error</a> - Enum constant in enum class tv.phantombot.panel.PanelUser.<a href="tv/phantombot/panel/PanelUser/PanelUserHandler.PanelMessage.html" title="enum class in tv.phantombot.panel.PanelUser">PanelUserHandler.PanelMessage</a></dt>
 <dd>
 <div class="block">General Error/Error placeholder</div>
+</dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.Status.html#ERROR" class="member-name-link">ERROR</a> - Enum constant in enum class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.Status.html" title="enum class in tv.phantombot.event.command">CommandResult.Status</a></dt>
+<dd>
+<div class="block">An exception was thrown while checking the command</div>
 </dd>
 <dt><a href="com/mcawful/CustomPanelManifestCache.CachedResponse.html#etag()" class="member-name-link">etag()</a> - Method in class com.mcawful.<a href="com/mcawful/CustomPanelManifestCache.CachedResponse.html" title="class in com.mcawful">CustomPanelManifestCache.CachedResponse</a></dt>
 <dd>&nbsp;</dd>
@@ -6180,6 +6218,8 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/gmt2001/twitch/TwitchAuthorizationCodeFlow.html#handleRequest(io.netty.handler.codec.http.FullHttpRequest,byte%5B%5D,tv.phantombot.httpserver.HTTPOAuthHandler)" class="member-name-link">handleRequest(FullHttpRequest, byte[], HTTPOAuthHandler)</a> - Static method in class com.gmt2001.twitch.<a href="com/gmt2001/twitch/TwitchAuthorizationCodeFlow.html" title="class in com.gmt2001.twitch">TwitchAuthorizationCodeFlow</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="com/gmt2001/httpwsserver/HttpRequestHoldHandler.html#handlerRemoved(io.netty.channel.ChannelHandlerContext)" class="member-name-link">handlerRemoved(ChannelHandlerContext)</a> - Method in class com.gmt2001.httpwsserver.<a href="com/gmt2001/httpwsserver/HttpRequestHoldHandler.html" title="class in com.gmt2001.httpwsserver">HttpRequestHoldHandler</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/mcawful/PanelPasskeyHandler.html#handleWs(io.netty.channel.ChannelHandlerContext,tv.phantombot.panel.PanelUser.PanelUser,org.json.JSONObject,org.json.JSONStringer)" class="member-name-link">handleWs(ChannelHandlerContext, PanelUser, JSONObject, JSONStringer)</a> - Static method in class com.mcawful.<a href="com/mcawful/PanelPasskeyHandler.html" title="class in com.mcawful">PanelPasskeyHandler</a></dt>
 <dd>
 <div class="block">Handles a <code>passkey</code> query on the panel websocket</div>
@@ -6270,6 +6310,10 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="tv/phantombot/cache/TwitchTeamsCache.Team.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class tv.phantombot.cache.<a href="tv/phantombot/cache/TwitchTeamsCache.Team.html" title="class in tv.phantombot.cache">TwitchTeamsCache.Team</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.html" title="class in tv.phantombot.event.command">CommandResult</a></dt>
+<dd>
+<div class="block">Returns a hash code value for this object.</div>
+</dd>
 <dt><a href="tv/phantombot/httpserver/HTTPAuthenticatedHandler.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class tv.phantombot.httpserver.<a href="tv/phantombot/httpserver/HTTPAuthenticatedHandler.html" title="class in tv.phantombot.httpserver">HTTPAuthenticatedHandler</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="tv/phantombot/httpserver/HTTPOAuthHandler.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class tv.phantombot.httpserver.<a href="tv/phantombot/httpserver/HTTPOAuthHandler.html" title="class in tv.phantombot.httpserver">HTTPOAuthHandler</a></dt>
@@ -6405,6 +6449,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Provides an easy interface to calculating an HMAC-SHA256</div>
 </dd>
+<dt><a href="com/gmt2001/httpwsserver/HttpRequestHoldHandler.html#hold(io.netty.channel.Channel)" class="member-name-link">hold(Channel)</a> - Static method in class com.gmt2001.httpwsserver.<a href="com/gmt2001/httpwsserver/HttpRequestHoldHandler.html" title="class in com.gmt2001.httpwsserver">HttpRequestHoldHandler</a></dt>
+<dd>
+<div class="block">Holds back further requests on the connection until <a href="com/gmt2001/httpwsserver/HttpRequestHoldHandler.html#release(io.netty.channel.Channel)"><code>HttpRequestHoldHandler.release(Channel)</code></a> is called.</div>
+</dd>
 <dt><a href="com/gmt2001/twitch/tmi/TMIMessage.html#host()" class="member-name-link">host()</a> - Method in class com.gmt2001.twitch.tmi.<a href="com/gmt2001/twitch/tmi/TMIMessage.html" title="class in com.gmt2001.twitch.tmi">TMIMessage</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="tv/phantombot/httpserver/HTTPAuthenticatedHandler.html" class="type-name-link" title="class in tv.phantombot.httpserver">HTTPAuthenticatedHandler</a> - Class in <a href="tv/phantombot/httpserver/package-summary.html">tv.phantombot.httpserver</a></dt>
@@ -6483,6 +6531,12 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/gmt2001/httpwsserver/HttpRequestHandler.html" class="type-name-link" title="interface in com.gmt2001.httpwsserver">HttpRequestHandler</a> - Interface in <a href="com/gmt2001/httpwsserver/package-summary.html">com.gmt2001.httpwsserver</a></dt>
 <dd>
 <div class="block">Represents a handler for HTTP requests</div>
+</dd>
+<dt><a href="com/gmt2001/httpwsserver/HttpRequestHoldHandler.html" class="type-name-link" title="class in com.gmt2001.httpwsserver">HttpRequestHoldHandler</a> - Class in <a href="com/gmt2001/httpwsserver/package-summary.html">com.gmt2001.httpwsserver</a></dt>
+<dd>
+<div class="block">Allows a <a href="com/gmt2001/httpwsserver/HttpRequestHandler.html" title="interface in com.gmt2001.httpwsserver"><code>HttpRequestHandler</code></a> to respond to a request later, without blocking
+
+ HTTP requires responses to be sent in the same order as the requests.</div>
 </dd>
 <dt><a href="com/gmt2001/HttpResponse.html" class="type-name-link" title="class in com.gmt2001">HttpResponse</a> - Class in <a href="com/gmt2001/package-summary.html">com.gmt2001</a></dt>
 <dd>
@@ -6931,6 +6985,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/gmt2001/wsclient/WsClientCompressionHandler.html#INSTANCE" class="member-name-link">INSTANCE</a> - Static variable in class com.gmt2001.wsclient.<a href="com/gmt2001/wsclient/WsClientCompressionHandler.html" title="class in com.gmt2001.wsclient">WsClientCompressionHandler</a></dt>
 <dd>
 <div class="block">Instance</div>
+</dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.Status.html#INSUFFICIENT_POINTS" class="member-name-link">INSUFFICIENT_POINTS</a> - Enum constant in enum class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.Status.html" title="enum class in tv.phantombot.event.command">CommandResult.Status</a></dt>
+<dd>
+<div class="block">The sender does not have enough points to use the command</div>
 </dd>
 <dt><a href="tv/phantombot/panel/PanelUser/PanelUserHandler.PanelMessage.html#InsufficientPermissions" class="member-name-link">InsufficientPermissions</a> - Enum constant in enum class tv.phantombot.panel.PanelUser.<a href="tv/phantombot/panel/PanelUser/PanelUserHandler.PanelMessage.html" title="enum class in tv.phantombot.panel.PanelUser">PanelUserHandler.PanelMessage</a></dt>
 <dd>
@@ -8217,6 +8275,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">The name of the module whose version is stored in the record</div>
 </dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.Status.html#MODULE_DISABLED" class="member-name-link">MODULE_DISABLED</a> - Enum constant in enum class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.Status.html" title="enum class in tv.phantombot.event.command">CommandResult.Status</a></dt>
+<dd>
+<div class="block">The module that owns the command is disabled</div>
+</dd>
 <dt><a href="com/gmt2001/module/ModuleVersionRecord.html" class="type-name-link" title="class in com.gmt2001.module">ModuleVersionRecord</a> - Class in <a href="com/gmt2001/module/package-summary.html">com.gmt2001.module</a></dt>
 <dd>
 <div class="block">A record in <a href="com/gmt2001/module/ModuleVersionTable.html" title="class in com.gmt2001.module"><code>ModuleVersionTable</code></a> denoting the version of a <a href="com/gmt2001/module/Module.html" title="class in com.gmt2001.module"><code>Module</code></a> for version tracking</div>
@@ -8366,6 +8428,10 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/gmt2001/twitch/tmi/TMIMessage.html#nick()" class="member-name-link">nick()</a> - Method in class com.gmt2001.twitch.tmi.<a href="com/gmt2001/twitch/tmi/TMIMessage.html" title="class in com.gmt2001.twitch.tmi">TMIMessage</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.Status.html#NO_PERMISSION" class="member-name-link">NO_PERMISSION</a> - Enum constant in enum class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.Status.html" title="enum class in tv.phantombot.event.command">CommandResult.Status</a></dt>
+<dd>
+<div class="block">The sender does not have permission to use the command</div>
+</dd>
 <dt><a href="tv/phantombot/event/irc/message/IrcModerationEvent.ModerationActions.Actions.html#None" class="member-name-link">None</a> - Enum constant in enum class tv.phantombot.event.irc.message.<a href="tv/phantombot/event/irc/message/IrcModerationEvent.ModerationActions.Actions.html" title="enum class in tv.phantombot.event.irc.message">IrcModerationEvent.ModerationActions.Actions</a></dt>
 <dd>
 <div class="block">No action</div>
@@ -8374,9 +8440,17 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Subscription proposal that has not been submitted to the EventSub endpoint for creation yet.</div>
 </dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.Status.html#NOT_FOUND" class="member-name-link">NOT_FOUND</a> - Enum constant in enum class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.Status.html" title="enum class in tv.phantombot.event.command">CommandResult.Status</a></dt>
+<dd>
+<div class="block">The command does not exist</div>
+</dd>
 <dt><a href="com/mcawful/social/SocialPostResult.html#NOT_LINKED" class="member-name-link">NOT_LINKED</a> - Static variable in record class com.mcawful.social.<a href="com/mcawful/social/SocialPostResult.html" title="class in com.mcawful.social">SocialPostResult</a></dt>
 <dd>
 <div class="block">No account is linked, or signing in failed</div>
+</dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.Status.html#NOT_READY" class="member-name-link">NOT_READY</a> - Enum constant in enum class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.Status.html" title="enum class in tv.phantombot.event.command">CommandResult.Status</a></dt>
+<dd>
+<div class="block">The bot is still starting and the command is not registered yet.</div>
 </dd>
 <dt><a href="com/gmt2001/datastore/SectionVariableValueTable.html#notEqual(org.jooq.Table)" class="member-name-link">notEqual(Table&lt;SectionVariableValueRecord&gt;)</a> - Method in class com.gmt2001.datastore.<a href="com/gmt2001/datastore/SectionVariableValueTable.html" title="class in com.gmt2001.datastore">SectionVariableValueTable</a></dt>
 <dd>&nbsp;</dd>
@@ -8921,11 +8995,19 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="tv/phantombot/ytplayer/WsYTHandler.html#pause()" class="member-name-link">pause()</a> - Method in class tv.phantombot.ytplayer.<a href="tv/phantombot/ytplayer/WsYTHandler.html" title="class in tv.phantombot.ytplayer">WsYTHandler</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.Status.html#PAUSED" class="member-name-link">PAUSED</a> - Enum constant in enum class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.Status.html" title="enum class in tv.phantombot.event.command">CommandResult.Status</a></dt>
+<dd>
+<div class="block">Commands are paused</div>
+</dd>
 <dt><a href="tv/phantombot/ytplayer/YTPlayerState.html#PAUSED" class="member-name-link">PAUSED</a> - Enum constant in enum class tv.phantombot.ytplayer.<a href="tv/phantombot/ytplayer/YTPlayerState.html" title="enum class in tv.phantombot.ytplayer">YTPlayerState</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/gmt2001/twitch/eventsub/subscriptions/Test.html#payload()" class="member-name-link">payload()</a> - Method in class com.gmt2001.twitch.eventsub.subscriptions.<a href="com/gmt2001/twitch/eventsub/subscriptions/Test.html" title="class in com.gmt2001.twitch.eventsub.subscriptions">Test</a></dt>
 <dd>
 <div class="block">The event payload</div>
+</dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.Status.html#PENDING" class="member-name-link">PENDING</a> - Enum constant in enum class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.Status.html" title="enum class in tv.phantombot.event.command">CommandResult.Status</a></dt>
+<dd>
+<div class="block">The outcome is not known yet, either because the command was queued until the bot is ready or it is still waiting to be processed.</div>
 </dd>
 <dt><a href="tv/phantombot/panel/PanelUser/PermissionConverter.html" class="type-name-link" title="class in tv.phantombot.panel.PanelUser">PermissionConverter</a> - Class in <a href="tv/phantombot/panel/PanelUser/package-summary.html">tv.phantombot.panel.PanelUser</a></dt>
 <dd>
@@ -9582,6 +9664,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Constructor</div>
 </dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.Status.html#RAN" class="member-name-link">RAN</a> - Enum constant in enum class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.Status.html" title="enum class in tv.phantombot.event.command">CommandResult.Status</a></dt>
+<dd>
+<div class="block">All checks passed and the command was passed to its module.</div>
+</dd>
 <dt><a href="com/mcawful/PasskeyVerifier.html#randomBytes(int)" class="member-name-link">randomBytes(int)</a> - Static method in class com.mcawful.<a href="com/mcawful/PasskeyVerifier.html" title="class in com.mcawful">PasskeyVerifier</a></dt>
 <dd>
 <div class="block">Generates cryptographically secure random bytes</div>
@@ -9842,6 +9928,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Registers a WS URI path to a <a href="com/gmt2001/httpwsserver/WsFrameHandler.html" title="interface in com.gmt2001.httpwsserver"><code>WsFrameHandler</code></a></div>
 </dd>
+<dt><a href="com/gmt2001/httpwsserver/HttpRequestHoldHandler.html#release(io.netty.channel.Channel)" class="member-name-link">release(Channel)</a> - Static method in class com.gmt2001.httpwsserver.<a href="com/gmt2001/httpwsserver/HttpRequestHoldHandler.html" title="class in com.gmt2001.httpwsserver">HttpRequestHoldHandler</a></dt>
+<dd>
+<div class="block">Continues with the next request on the connection.</div>
+</dd>
 <dt><a href="com/gmt2001/httpwsserver/HTTPWSServer.html#releaseObj(io.netty.util.ReferenceCounted)" class="member-name-link">releaseObj(ReferenceCounted)</a> - Static method in class com.gmt2001.httpwsserver.<a href="com/gmt2001/httpwsserver/HTTPWSServer.html" title="class in com.gmt2001.httpwsserver">HTTPWSServer</a></dt>
 <dd>
 <div class="block">Releases a <a href="https://netty.io/4.1/api/io/netty/util/ReferenceCounted.html" title="class or interface in io.netty.util" class="external-link"><code>ReferenceCounted</code></a> object</div>
@@ -10011,6 +10101,10 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/gmt2001/datastore2/datatype/AbstractDatabaseMap.html#replaceAll(java.util.function.BiFunction)" class="member-name-link">replaceAll(BiFunction&lt;? super K, ? super V, ? extends V&gt;)</a> - Method in class com.gmt2001.datastore2.datatype.<a href="com/gmt2001/datastore2/datatype/AbstractDatabaseMap.html" title="class in com.gmt2001.datastore2.datatype">AbstractDatabaseMap</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="tv/phantombot/event/command/CommandEvent.html#reportResultTo(tv.phantombot.event.command.CommandEvent)" class="member-name-link">reportResultTo(CommandEvent)</a> - Method in class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandEvent.html" title="class in tv.phantombot.event.command">CommandEvent</a></dt>
+<dd>
+<div class="block">Causes the outcome of this command to be reported to the subscribers of another command, such as the alias that triggered this command.</div>
+</dd>
 <dt><a href="tv/phantombot/PhantomBot.html#repoVersion()" class="member-name-link">repoVersion()</a> - Method in class tv.phantombot.<a href="tv/phantombot/PhantomBot.html" title="class in tv.phantombot">PhantomBot</a></dt>
 <dd>
 <div class="block">Current Repo Of PhantomBot.</div>
@@ -10161,6 +10255,26 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/gmt2001/datastore2/SQLiteStore2.html#restoreBackup(java.lang.String)" class="member-name-link">restoreBackup(String)</a> - Method in class com.gmt2001.datastore2.<a href="com/gmt2001/datastore2/SQLiteStore2.html" title="class in com.gmt2001.datastore2">SQLiteStore2</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.Status.html#RESTRICTED" class="member-name-link">RESTRICTED</a> - Enum constant in enum class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.Status.html" title="enum class in tv.phantombot.event.command">CommandResult.Status</a></dt>
+<dd>
+<div class="block">The command is restricted to when the stream is online or offline, or the sub-command does not exist</div>
+</dd>
+<dt><a href="tv/phantombot/event/command/CommandEvent.html#result(tv.phantombot.event.command.CommandResult.Status)" class="member-name-link">result(CommandResult.Status)</a> - Method in class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandEvent.html" title="class in tv.phantombot.event.command">CommandEvent</a></dt>
+<dd>
+<div class="block">Reports the outcome of this command.</div>
+</dd>
+<dt><a href="tv/phantombot/event/command/CommandEvent.html#result(tv.phantombot.event.command.CommandResult.Status,int)" class="member-name-link">result(CommandResult.Status, int)</a> - Method in class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandEvent.html" title="class in tv.phantombot.event.command">CommandEvent</a></dt>
+<dd>
+<div class="block">Reports the outcome of this command.</div>
+</dd>
+<dt><a href="tv/phantombot/event/command/CommandEvent.html#resultMono()" class="member-name-link">resultMono()</a> - Method in class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandEvent.html" title="class in tv.phantombot.event.command">CommandEvent</a></dt>
+<dd>
+<div class="block">Returns a <a href="https://projectreactor.io/docs/core/release/api/reactor/core/publisher/Mono.html" title="class or interface in reactor.core.publisher" class="external-link"><code>Mono</code></a> which emits the outcome of this command, once it has been reported.</div>
+</dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.html#retryAfter()" class="member-name-link">retryAfter()</a> - Method in record class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.html" title="class in tv.phantombot.event.command">CommandResult</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./tv/phantombot/event/command/CommandResult.html#param-retryAfter"><code>retryAfter</code></a> record component.</div>
+</dd>
 <dt><a href="com/gmt2001/twitch/eventsub/subscriptions/Revocation.html" class="type-name-link" title="class in com.gmt2001.twitch.eventsub.subscriptions">Revocation</a> - Class in <a href="com/gmt2001/twitch/eventsub/subscriptions/package-summary.html">com.gmt2001.twitch.eventsub.subscriptions</a></dt>
 <dd>
 <div class="block">Handles notification that a webhook has been revoked.</div>
@@ -11199,6 +11313,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">The status of the Channel Points Prediction.</div>
 </dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.html#status()" class="member-name-link">status()</a> - Method in record class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.html" title="class in tv.phantombot.event.command">CommandResult</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./tv/phantombot/event/command/CommandResult.html#param-status"><code>status</code></a> record component.</div>
+</dd>
 <dt><a href="com/gmt2001/twitch/eventsub/subscriptions/channel/channel_points/redemption/ChannelPointsCustomRewardRedemptionAdd.html#statusString()" class="member-name-link">statusString()</a> - Method in class com.gmt2001.twitch.eventsub.subscriptions.channel.channel_points.redemption.<a href="com/gmt2001/twitch/eventsub/subscriptions/channel/channel_points/redemption/ChannelPointsCustomRewardRedemptionAdd.html" title="class in com.gmt2001.twitch.eventsub.subscriptions.channel.channel_points.redemption">ChannelPointsCustomRewardRedemptionAdd</a></dt>
 <dd>
 <div class="block">The status of the redemption as a string.</div>
@@ -11785,6 +11903,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="tv/phantombot/event/command/CommandEvent.html#toString()" class="member-name-link">toString()</a> - Method in class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandEvent.html" title="class in tv.phantombot.event.command">CommandEvent</a></dt>
 <dd>
 <div class="block">Method that returns this object as a string.</div>
+</dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.html#toString()" class="member-name-link">toString()</a> - Method in record class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.html" title="class in tv.phantombot.event.command">CommandResult</a></dt>
+<dd>
+<div class="block">Returns a string representation of this record class.</div>
 </dd>
 <dt><a href="tv/phantombot/event/console/ConsoleInputEvent.html#toString()" class="member-name-link">toString()</a> - Method in class tv.phantombot.event.console.<a href="tv/phantombot/event/console/ConsoleInputEvent.html" title="class in tv.phantombot.event.console">ConsoleInputEvent</a></dt>
 <dd>
@@ -12962,6 +13084,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.Status.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.Status.html" title="enum class in tv.phantombot.event.command">CommandResult.Status</a></dt>
+<dd>
+<div class="block">Returns the enum constant of this class with the specified name.</div>
+</dd>
 <dt><a href="tv/phantombot/event/discord/reaction/DiscordMessageReactionEvent.ReactionType.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class tv.phantombot.event.discord.reaction.<a href="tv/phantombot/event/discord/reaction/DiscordMessageReactionEvent.ReactionType.html" title="enum class in tv.phantombot.event.discord.reaction">DiscordMessageReactionEvent.ReactionType</a></dt>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
@@ -13045,6 +13171,11 @@ the order they are declared.</div>
 the order they are declared.</div>
 </dd>
 <dt><a href="tv/phantombot/discord/DiscordAPI.ConnectionState.html#values()" class="member-name-link">values()</a> - Static method in enum class tv.phantombot.discord.<a href="tv/phantombot/discord/DiscordAPI.ConnectionState.html" title="enum class in tv.phantombot.discord">DiscordAPI.ConnectionState</a></dt>
+<dd>
+<div class="block">Returns an array containing the constants of this enum class, in
+the order they are declared.</div>
+</dd>
+<dt><a href="tv/phantombot/event/command/CommandResult.Status.html#values()" class="member-name-link">values()</a> - Static method in enum class tv.phantombot.event.command.<a href="tv/phantombot/event/command/CommandResult.Status.html" title="enum class in tv.phantombot.event.command">CommandResult.Status</a></dt>
 <dd>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
