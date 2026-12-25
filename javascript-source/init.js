@@ -23,9 +23,11 @@
 
 (function () {
     let isReady = false,
+            isInitialized = false,
             modules = [],
             hooks = [],
-            jsOnlyHooks = ['initReady'];
+            jsOnlyHooks = ['initReady'],
+            CommandStatus = Packages.tv.phantombot.event.command.CommandResult.Status;
 
     /*
      * @class Module
@@ -661,6 +663,7 @@
                         isReady = true;
                         consoleLn($.botName + ' ready!');
                         callHook('initReady', null, false);
+                        isInitialized = true;
                         releaseHooks();
                     }
                     callHook('ircChannelJoin', event, false);
@@ -695,6 +698,12 @@
 
                     // Check if the command exists or if the module is disabled or if the command is restricted.
                     if (!$.commandExists(command)) {
+                        if ($.inidb.exists('disabledCommands', command)) {
+                            event.result(CommandStatus.DISABLED);
+                        } else {
+                            // Most commands are registered by the initReady hooks.
+                            event.result(isInitialized ? CommandStatus.NOT_FOUND : CommandStatus.NOT_READY);
+                        }
                         if (!event.isHandeled()) {
                             if ($.inidb.exists('disabledCommands', command)) {
                                 $.log.error("Command is disabled:" + command);
@@ -709,6 +718,7 @@
 
                     // Check if the command exists or if the module is disabled or if the command is restricted.
                     if (!isModuleEnabled($.getCommandScript(command))) {
+                        event.result(CommandStatus.MODULE_DISABLED);
                         if (!event.isHandeled()) {
                             $.log.error("Module is disabled:" + command);
                             logDebug("Module is disabled:" + command);
@@ -718,6 +728,7 @@
 
                     // Check if the command exists or if the module is disabled or if the command is restricted.
                     if (!$.commandRestrictionMet(command, subCommand)) {
+                        event.result(CommandStatus.RESTRICTED);
                         if (!event.isHandeled()) {
                             $.log.error("Command is restricted:" + command);
                             logDebug("Command is restricted:" + command);
@@ -727,6 +738,7 @@
 
                     // Check if commands are paused but allow for the pausecommand to be run
                     if ($.commandPause.isPaused() && !command.equalsIgnoreCase('pausecommands')) {
+                        event.result(CommandStatus.PAUSED);
                         consoleDebug("Commands are paused:" + command);
                         return;
                     }
@@ -750,7 +762,7 @@
                                 aliasCommand = parts.shift();
                                 aliasArguments = parts.join(' ');
 
-                                $.command.run(sender, aliasCommand, aliasArguments + ($.strlen(aliasArguments) > 0 && args.length > 0 ? ' ' : '') + args.join(' '), event.getTags(), command);
+                                $.command.run(sender, aliasCommand, aliasArguments + ($.strlen(aliasArguments) > 0 && args.length > 0 ? ' ' : '') + args.join(' '), event.getTags(), command, event);
                             } else {
                                 parts = alias.split(';');
 
@@ -762,6 +774,7 @@
 
                                     $.command.run(sender, aliasCommand, aliasArguments + ($.strlen(aliasArguments) > 0 && args.length > 0 ? ' ' : '') + args.join(' '), event.getTags());
                                 }
+                                event.result(CommandStatus.ALIAS_DISPATCHED);
                             }
                             return;
                         }
@@ -769,6 +782,7 @@
 
                     // Check the command permission.
                     if ($.permCom(sender, command, subCommand, event.getTags()) !== 0) {
+                        event.result(CommandStatus.NO_PERMISSION);
                         $.sayWithTimeout($.whisperPrefix(sender) + $.lang.get('cmd.perm.404', (!$.subCommandExists(command, subCommand) ? $.getCommandGroupName(command) : $.getSubCommandGroupName(command, subCommand))), $.getIniDbBoolean('settings', 'permComMsgEnabled', false));
                         consoleDebug('Command !' + command + ' was not sent due to the user not having permission for it.');
                         return;
@@ -776,6 +790,7 @@
 
                     // Check the command cost.
                     if ($.priceCom(sender, command, subCommand, isMod) === 1) {
+                        event.result(CommandStatus.INSUFFICIENT_POINTS);
                         $.sayWithTimeout($.whisperPrefix(sender) + $.lang.get('cmd.needpoints', $.getPointsString($.getCommandPrice(command, subCommand, ''))), $.getIniDbBoolean('settings', 'priceComMsgEnabled', false));
                         consoleDebug('Command !' + command + ' was not sent due to the user not having enough points.');
                         return;
@@ -796,6 +811,7 @@
                     [cooldownDuration, isGlobalCooldown] = $.coolDown.get(cooldownCommand, sender, isMod);
 
                     if (cooldownDuration > 0) {
+                        event.result(CommandStatus.COOLDOWN, cooldownDuration);
                         consoleDebug('Command !' + command + ' was not sent due to it being on cooldown ' + (isGlobalCooldown ? 'globally' : 'for user ' + sender) + ' for ' + cooldownDuration + ' more seconds.');
                         if ($.getIniDbBoolean('settings', 'coolDownMsgEnabled')) {
                             if (isGlobalCooldown) {
@@ -808,6 +824,8 @@
                     }
 
                     event.handeled();
+                    // Report before calling the command function, which may take a while. If the bot is not ready, callHook will delay it.
+                    event.result(isReady ? CommandStatus.RAN : CommandStatus.PENDING);
                     // Call the command function.
                     callHook('command', event, false);
 
@@ -820,6 +838,8 @@
                         $.inidb.incr('points', sender, $.getCommandPay(command));
                     }
                 } catch (ex) {
+                    // The core functions used above do not exist until the scripts have been loaded.
+                    event.result(isInitialized ? CommandStatus.ERROR : CommandStatus.NOT_READY);
                     handleException('command', ex);
                 }
             });

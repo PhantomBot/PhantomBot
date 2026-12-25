@@ -24,6 +24,8 @@ import java.util.Map;
 import com.gmt2001.twitch.tmi.TMIMessage;
 import com.gmt2001.twitch.tmi.processors.PrivMsgTMIProcessor;
 
+import reactor.core.publisher.Mono;
+import reactor.core.publisher.Sinks;
 import tv.phantombot.CaselessProperties;
 import tv.phantombot.event.Event;
 
@@ -36,6 +38,7 @@ public class CommandEvent extends Event {
     private final Map<String, String> tags;
     private final String[] args;
     private boolean handeled = false;
+    private Sinks.One<CommandResult> result = Sinks.one();
 
     /**
      * Class constructor for this event without tags. Always send tags if you can.
@@ -219,6 +222,45 @@ public class CommandEvent extends Event {
      */
     public boolean isHandeled() {
         return this.handeled;
+    }
+
+    /**
+     * Reports the outcome of this command. Only the first reported outcome is kept
+     *
+     * @param status The outcome
+     */
+    public void result(CommandResult.Status status) {
+        this.result(status, 0);
+    }
+
+    /**
+     * Reports the outcome of this command. Only the first reported outcome is kept
+     *
+     * @param status The outcome
+     * @param retryAfter The number of seconds until the command can be used again
+     */
+    public void result(CommandResult.Status status, int retryAfter) {
+        this.result.tryEmitValue(new CommandResult(status, this.getCommand(), retryAfter));
+    }
+
+    /**
+     * Returns a {@link Mono} which emits the outcome of this command, once it has been reported. There is no guarantee that an outcome is ever
+     * reported, so subscribers should set a timeout
+     *
+     * @return The {@link Mono}
+     */
+    public Mono<CommandResult> resultMono() {
+        return this.result.asMono();
+    }
+
+    /**
+     * Causes the outcome of this command to be reported to the subscribers of another command, such as the alias that triggered this command. Must
+     * be called before this event is posted
+     *
+     * @param source The command to report to
+     */
+    public void reportResultTo(CommandEvent source) {
+        this.result = source.result;
     }
 
     /**

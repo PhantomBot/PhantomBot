@@ -1208,8 +1208,9 @@ public final class PhantomBot implements Listener {
      *
      * @param username
      * @param command
+     * @return The {@link CommandEvent} that was posted, which can be used to get the outcome of the command
      */
-    public void handleCommand(String username, String command) {
+    public CommandEvent handleCommand(String username, String command) {
         String arguments = "";
 
         /* Does the command have arguments? */
@@ -1218,7 +1219,11 @@ public final class PhantomBot implements Listener {
             command = commandString.substring(0, commandString.indexOf(" "));
             arguments = commandString.substring(commandString.indexOf(" ") + 1);
         }
-        EventBus.instance().postAsync(new CommandEvent(username, command, arguments));
+
+        CommandEvent event = new CommandEvent(username, command, arguments);
+        EventBus.instance().postAsync(event);
+
+        return event;
     }
 
     /**
