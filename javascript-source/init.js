@@ -764,7 +764,10 @@
 
                                 $.command.run(sender, aliasCommand, aliasArguments + ($.strlen(aliasArguments) > 0 && args.length > 0 ? ' ' : '') + args.join(' '), event.getTags(), command, event);
                             } else {
-                                parts = alias.split(';');
+                                // Skip blank parts, such as the one after a trailing semicolon.
+                                parts = alias.split(';').filter(function (part) {
+                                    return part.trim().length > 0;
+                                });
 
                                 for (let i = 0; i < parts.length; i++) {
                                     let salias = parts[i].trim();
@@ -774,7 +777,7 @@
 
                                     $.command.run(sender, aliasCommand, aliasArguments + ($.strlen(aliasArguments) > 0 && args.length > 0 ? ' ' : '') + args.join(' '), event.getTags());
                                 }
-                                event.result(CommandStatus.ALIAS_DISPATCHED);
+                                event.result(parts.length > 0 ? CommandStatus.ALIAS_DISPATCHED : CommandStatus.NOT_FOUND);
                             }
                             return;
                         }

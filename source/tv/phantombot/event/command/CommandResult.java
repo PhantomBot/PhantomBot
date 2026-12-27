@@ -47,7 +47,7 @@ public record CommandResult(Status status, String command, int retryAfter) {
          */
         NOT_READY,
         /**
-         * The command does not exist
+         * The command does not exist, or is an alias that does not contain any commands
          */
         NOT_FOUND,
         /**
