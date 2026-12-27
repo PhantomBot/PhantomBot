@@ -160,9 +160,20 @@
             function doKickback(isStable) {
                 let params = new URLSearchParams(document.location.search.substring(1));
 
-                let kickback = window.location.pathname + '../';
-                if (params.get("kickback") !== null && params.get("kickback").length > 0) {
-                    kickback = decodeURIComponent(params.get("kickback"));
+                let defaultKickback = window.location.pathname + '../';
+                let kickback = defaultKickback;
+                let rawKickback = params.get("kickback");
+                if (rawKickback !== null && rawKickback.length > 0) {
+                    if (rawKickback.startsWith('/') && !rawKickback.startsWith('//') && !rawKickback.startsWith('/\\')) {
+                        try {
+                            let parsed = new URL(rawKickback, window.location.origin);
+                            if (parsed.origin === window.location.origin) {
+                                kickback = parsed.pathname + parsed.search + parsed.hash;
+                            }
+                        } catch (e) {
+                            kickback = defaultKickback;
+                        }
+                    }
                 }
 
                 if (!isLocalBot && hasAltPanelVersion && kickback.includes("/panel") && isStable){
