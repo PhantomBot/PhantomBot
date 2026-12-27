@@ -267,7 +267,7 @@ implements <a href="event/Listener.html" title="interface in tv.phantombot.event
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Only used on bot boot up for now.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="event/command/CommandEvent.html" title="class in tv.phantombot.event.command">CommandEvent</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#handleCommand(java.lang.String,java.lang.String)" class="member-name-link">handleCommand</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;username,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;command)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -774,13 +774,15 @@ implements <a href="event/Listener.html" title="interface in tv.phantombot.event
 <li>
 <section class="detail" id="handleCommand(java.lang.String,java.lang.String)">
 <h3>handleCommand</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">handleCommand</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;username,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="event/command/CommandEvent.html" title="class in tv.phantombot.event.command">CommandEvent</a></span>&nbsp;<span class="element-name">handleCommand</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;username,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;command)</span></div>
 <div class="block">Handle commands</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>username</code> - </dd>
 <dd><code>command</code> - </dd>
+<dt>Returns:</dt>
+<dd>The <a href="event/command/CommandEvent.html" title="class in tv.phantombot.event.command"><code>CommandEvent</code></a> that was posted, which can be used to get the outcome of the command</dd>
 </dl>
 </section>
 </li>
