@@ -17,14 +17,11 @@
 package tv.phantombot.httpserver;
 
 import java.io.IOException;
-import java.net.URLDecoder;
 import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -137,35 +134,12 @@ public class HTTPNoAuthHandler implements HttpRequestHandler {
             return;
         }
 
-        if (req.uri().startsWith("/panel/login") && (req.method().equals(HttpMethod.POST) || req.uri().contains("logout=true"))) {
-            String sameSite = "; SameSite=Lax";
-            String user = "";
-            String pass = "";
-            String kickback = "";
-
-            if (req.method().equals(HttpMethod.POST)) {
-                Map<String, String> post = HttpServerPageHandler.parsePost(req);
-
-                user = post.getOrDefault("user", "");
-                pass = post.getOrDefault("pass", "");
-                kickback = URLDecoder.decode(post.getOrDefault("kickback", ""), StandardCharsets.UTF_8);
-            }
-
+        if (req.uri().startsWith("/panel/login") && req.uri().contains("logout=true")) {
             FullHttpResponse res = HttpServerPageHandler.prepareHttpResponse(HttpResponseStatus.SEE_OTHER);
 
-            if (req.uri().contains("logout=true")) {
-                res.headers().add(HttpHeaderNames.SET_COOKIE, "panellogin=" + (HTTPWSServer.instance().isSsl() ? "; Secure" : "")
-                        + sameSite + "; HttpOnly; expires=Thu, 01 Jan 1970 00:00:00 GMT; Path=/");
-            } else if (req.method().equals(HttpMethod.POST)) {
-                res.headers().add(HttpHeaderNames.SET_COOKIE, "panellogin=" + new String(Base64.getEncoder().encode((user + ":" + pass).getBytes()))
-                        + (HTTPWSServer.instance().isSsl() ? "; Secure" : "") + sameSite + "; HttpOnly; Path=/");
-            }
-
-            if (kickback.isBlank()) {
-                kickback = "/panel";
-            }
-
-            res.headers().set(HttpHeaderNames.LOCATION, kickback);
+            res.headers().add(HttpHeaderNames.SET_COOKIE, "panellogin=" + (HTTPWSServer.instance().isSsl() ? "; Secure" : "")
+                    + "; SameSite=Lax; HttpOnly; expires=Thu, 01 Jan 1970 00:00:00 GMT; Path=/");
+            res.headers().set(HttpHeaderNames.LOCATION, "/panel");
             com.gmt2001.Console.debug.println("303 " + req.method().asciiName() + ": " + qsd.path());
 
             HttpServerPageHandler.sendHttpResponse(ctx, req, res);
