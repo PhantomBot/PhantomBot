@@ -457,7 +457,7 @@
             subAction = args.slice(1).join(' ');
 
             if (subAction.startsWith('!')) {
-                subAction = action.substring(1);
+                subAction = subAction.substring(1);
             }
 
             subAction = subAction.toLowerCase();
