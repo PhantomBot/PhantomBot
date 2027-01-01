@@ -80,7 +80,9 @@
 
         $.inidb.set('donations', donationID, event.getJsonString());
 
-        $.inidb.set('streamInfo', 'lastDonator', $.viewer.getByLogin(donationUsername).name());
+        // The donor can enter any name, so it may not belong to a Twitch user
+        let viewer = $.viewer.getByLogin(donationUsername);
+        $.inidb.set('streamInfo', 'lastDonator', viewer !== null ? viewer.name() : donationUsername);
 
         $.inidb.set('donations', 'last_donation', donationID);
 
@@ -113,7 +115,7 @@
                 if (!$.audioHookExists(donationSay.match(/\(playsound\s([a-zA-Z1-9_]+)\)/)[1])) {
                     $.log.error('Could not play audio hook: Audio hook does not exist.');
                 } else {
-                    $.alertspollssocket.triggerAudioPanel(message.match(/\(playsound\s([a-zA-Z1-9_]+)\)/)[1]);
+                    $.alertspollssocket.triggerAudioPanel(donationSay.match(/\(playsound\s([a-zA-Z1-9_]+)\)/)[1]);
                 }
                 donationSay = $.replace(donationSay, donationSay.match(/\(playsound\s([a-zA-Z1-9_]+)\)/)[0], '');
                 if (donationSay == '') {
