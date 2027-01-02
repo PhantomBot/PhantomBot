@@ -193,11 +193,13 @@ public final class TMIMessage {
         String[] tagParts = sTags.split(";");
 
         for (String tagPart : tagParts) {
-            String[] tagSpl = tagPart.split("=");
-            rtags.putIfAbsent(tagSpl[0], tagSpl.length > 1 ? tagSpl[1].replaceAll("\\\\s", " ").replaceAll("\\\\", "\\").replaceAll("\\:", ";") : "");
+            // Only the first = is a separator, any others are part of the value
+            String[] tagSpl = tagPart.split("=", 2);
+            String value = tagSpl.length > 1 ? this.unescapeTagValue(tagSpl[1]) : "";
+            rtags.putIfAbsent(tagSpl[0], value);
 
-            if (tagSpl[0].equals("badges") && tagSpl.length > 1) {
-                Map<String, String> rbadges = parseLegacyBadges(tagSpl[1]);
+            if (tagSpl[0].equals("badges")) {
+                Map<String, String> rbadges = parseLegacyBadges(value);
 
                 for (Map.Entry<String, String> badge : rbadges.entrySet()) {
                     rtags.putIfAbsent(badge.getKey(), badge.getValue());
@@ -206,6 +208,60 @@ public final class TMIMessage {
         }
 
         return rtags;
+    }
+
+    /**
+     * Unescapes the value of an IRCv3 tag.
+     *
+     * The value is read in a single pass, so that an escaped backslash is never mistaken for the start of another escape sequence. As required by the
+     * specification, the backslash is dropped from an unknown escape sequence, and from the end of the value
+     *
+     * @param value The raw value of the tag
+     * @return The unescaped value
+     * @see <a href="https://ircv3.net/specs/extensions/message-tags#escaping-values">IRCv3 message-tags, Escaping values</a>
+     */
+    private String unescapeTagValue(String value) {
+        if (value.indexOf('\\') == -1) {
+            return value;
+        }
+
+        StringBuilder sb = new StringBuilder(value.length());
+
+        for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+
+            if (c != '\\') {
+                sb.append(c);
+                continue;
+            }
+
+            i++;
+
+            if (i < value.length()) {
+                char escaped = value.charAt(i);
+
+                switch (escaped) {
+                    case ':':
+                        sb.append(';');
+                        break;
+                    case 's':
+                        sb.append(' ');
+                        break;
+                    case 'r':
+                        sb.append('\r');
+                        break;
+                    case 'n':
+                        sb.append('\n');
+                        break;
+                    default:
+                        // Covers the escaped backslash as well as unknown escape sequences
+                        sb.append(escaped);
+                        break;
+                }
+            }
+        }
+
+        return sb.toString();
     }
 
     /**
@@ -415,7 +471,10 @@ public final class TMIMessage {
     }
 
     /**
-     * The index of an emote in the parameters
+     * The index of an emote in the parameters.
+     *
+     * Note: Twitch counts in Unicode code points, not in chars. If there are characters outside of the BMP (such as most emoji) before the emote, convert the
+     * values with {@link String#offsetByCodePoints(int, int)} before using them in substring functions
      */
     public final class EmoteLocation {
 
