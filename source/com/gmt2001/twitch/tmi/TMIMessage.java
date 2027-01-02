@@ -213,7 +213,7 @@ public final class TMIMessage {
     /**
      * Unescapes the value of an IRCv3 tag.
      *
-     * The value is read in a single pass, so that an escaped backslash is never mistaken for the start of another escape sequence. As required by the
+     * The value is read in a single pass, so that an escaped backslash is never mistaken for the start of another escape sequence. As described in the
      * specification, the backslash is dropped from an unknown escape sequence, and from the end of the value
      *
      * @param value The raw value of the tag
@@ -473,8 +473,8 @@ public final class TMIMessage {
     /**
      * The index of an emote in the parameters.
      *
-     * Note: Twitch counts in Unicode code points, not in chars. If there are characters outside of the BMP (such as most emoji) before the emote, convert the
-     * values with {@link String#offsetByCodePoints(int, int)} before using them in substring functions
+     * Note: Twitch counts in Unicode code points, not in chars, and does not count the {@code ACTION} prefix of a {@code /me} message. Convert the values with
+     * {@link String#offsetByCodePoints(int, int)}, starting after the prefix if there is one, before using them in substring functions
      */
     public final class EmoteLocation {
 
