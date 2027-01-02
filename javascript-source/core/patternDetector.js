@@ -142,9 +142,14 @@
             str = message;
 
         if (emotes !== null && $.strlen(emotes) > 0) {
-            emotes = emotes.replaceAll('[0-9]+:', '').split('/');
+            // Twitch counts in code points, and does not count the /me of an action
+            let jmessage = $.javaString(message),
+                textStart = jmessage.startsWith('/me ') ? 4 : 0;
+
+            emotes = emotes.replaceAll('[^/:]+:', '').split('/');
             for (let i in emotes) {
-                str = str.replace(getWordAt(message, parseInt(emotes[i].split('-')[0])), '');
+                let pos = jmessage.offsetByCodePoints(textStart, parseInt(emotes[i].split('-')[0]));
+                str = str.replace(getWordAt(message, pos), '');
             }
         }
         return str;

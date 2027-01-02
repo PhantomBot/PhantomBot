@@ -290,7 +290,7 @@ public class WsAlertsPollsHandler implements WsFrameHandler {
      */
     public void triggerEmotes(String emoteString) {
         Map<String, Integer> emotes = Arrays.stream(emoteString.split("/"))
-                .map((singleEmotes -> singleEmotes.split(";")))
+                .map((singleEmotes -> singleEmotes.split(":")))
                 .collect(Collectors.toMap(strings -> strings[0], strings -> strings[1].split(",").length));
         emotes.forEach(this::triggerEmote);
     }
